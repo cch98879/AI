@@ -214,15 +214,24 @@
                     </div>
                 </div>
 
-                <!-- 右側控制組：頒獎音樂播放與音量調整 -->
-                <div class="flex flex-wrap items-center justify-center gap-2.5 bg-white px-3.5 py-2 rounded-xl border-2 border-amber-300 shadow-sm w-full xl:w-auto">
+                <!-- 右側控制組：頒獎音樂、播放音效與音量調整 -->
+                <div class="flex flex-wrap items-center justify-center gap-2 bg-white px-3 py-2 rounded-xl border-2 border-amber-300 shadow-sm w-full xl:w-auto">
                     <button
                         type="button"
                         id="music-toggle-btn"
-                        class="bg-amber-500 hover:bg-amber-600 active:bg-amber-700 text-white font-bold text-base sm:text-lg px-3.5 py-1.5 rounded-xl shadow-sm transition flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
+                        class="bg-amber-500 hover:bg-amber-600 active:bg-amber-700 text-white font-bold text-sm sm:text-base px-3 py-1.5 rounded-xl shadow-sm transition flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
                     >
                         <span id="music-icon">🎵</span>
                         <span id="music-btn-text">頒獎音樂</span>
+                    </button>
+
+                    <button
+                        type="button"
+                        id="sfx-toggle-btn"
+                        class="bg-orange-500 hover:bg-orange-600 active:bg-orange-700 text-white font-bold text-sm sm:text-base px-3 py-1.5 rounded-xl shadow-sm transition flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
+                    >
+                        <span id="sfx-icon">👏</span>
+                        <span id="sfx-btn-text">播放音效</span>
                     </button>
 
                     <div class="flex items-center gap-1.5">
@@ -234,8 +243,8 @@
                             max="1"
                             step="0.05"
                             value="0.7"
-                            aria-label="頒獎音樂音量調整"
-                            class="w-20 sm:w-24 accent-amber-500 cursor-pointer"
+                            aria-label="音樂與音效音量調整"
+                            class="w-16 sm:w-20 accent-amber-500 cursor-pointer"
                         >
                         <span id="volume-percent" class="text-xs sm:text-sm font-bold text-slate-600 w-9 text-right">70%</span>
                     </div>
@@ -337,7 +346,7 @@
         <div class="bg-white rounded-2xl max-w-md w-full border-2 border-slate-300 shadow-2xl overflow-hidden">
             <div class="bg-slate-800 text-white px-5 py-3.5 flex items-center justify-between">
                 <h3 class="text-xl font-bold">➕ 批次新增學員名單</h3>
-                <button type="button" id="close-batch-modal-btn" class="text-slate-300 hover:text-white text-2xl font-bold cursor-pointer">&times;</button>
+                <button type="button" id="close-batch-modal-btn" class="text-slate-300 hover:text-white text-2xl font-bold cursor-pointer">×</button>
             </div>
             <div class="p-5 space-y-3">
                 <p class="text-slate-600 text-base font-medium">
@@ -346,7 +355,9 @@
                 <textarea
                     id="batch-textarea"
                     rows="6"
-                    placeholder="例如：&#10;27陳大明&#10;28林小美、29張志豪"
+                    placeholder="例如：
+27陳大明
+28林小美、29張志豪"
                     class="w-full p-3 text-base border-2 border-slate-300 rounded-xl focus:outline-none focus:border-blue-600"
                 ></textarea>
                 <div class="flex justify-end gap-2.5 pt-2">
@@ -394,8 +405,9 @@
         </div>
     </div>
 
-    <!-- 頒獎音樂 Audio 元素（無限循環播放） -->
+    <!-- 頒獎音樂與拍手音效 Audio 元素（皆設定無限循環播放） -->
     <audio id="award-audio" src="https://cch98879.github.io/AI/頒獎音樂.mp3" loop preload="auto"></audio>
+    <audio id="sfx-audio" src="https://cch98879.github.io/AI/拍手.mp3" loop preload="auto"></audio>
 
     <script>
         /**
@@ -419,6 +431,7 @@
         let winners = [];                             // 中獎名單紀錄（最新排在 index 0）
         let isDrawing = false;                        // 是否正在抽獎中（鎖定按鈕用）
         let isMusicPlaying = false;                   // 頒獎音樂播放狀態
+        let isSfxPlaying = false;                     // 拍手音效播放狀態
         let audioCtx = null;                          // Web Audio API 上下文（用於緊張音效與勝利音效）
         let pendingConfirmAction = null;              // 自訂確認視窗回呼函式
 
@@ -444,9 +457,13 @@
         const statusText = document.getElementById('status-text');
 
         const awardAudio = document.getElementById('award-audio');
+        const sfxAudio = document.getElementById('sfx-audio');
         const musicToggleBtn = document.getElementById('music-toggle-btn');
         const musicIcon = document.getElementById('music-icon');
         const musicBtnText = document.getElementById('music-btn-text');
+        const sfxToggleBtn = document.getElementById('sfx-toggle-btn');
+        const sfxIcon = document.getElementById('sfx-icon');
+        const sfxBtnText = document.getElementById('sfx-btn-text');
         const volumeSlider = document.getElementById('volume-slider');
         const volumeIcon = document.getElementById('volume-icon');
         const volumePercent = document.getElementById('volume-percent');
@@ -1017,10 +1034,12 @@
 
         /**
          * ============================================================================
-         * 頒獎音樂控制邏輯（無限循環播放 + 隨時調整大小聲）
+         * 頒獎音樂與播放音效控制邏輯（無限循環播放 + 隨時調整大小聲）
          * ============================================================================
          */
-        awardAudio.volume = parseFloat(volumeSlider.value);
+        const initialVolume = parseFloat(volumeSlider.value);
+        awardAudio.volume = initialVolume;
+        sfxAudio.volume = initialVolume;
 
         musicToggleBtn.addEventListener('click', () => {
             if (!isMusicPlaying) {
@@ -1046,10 +1065,38 @@
             }
         });
 
-        // 隨時調整音量大小
+        // 播放/停止音效（無限循環播放直到手動停止）
+        sfxToggleBtn.addEventListener('click', () => {
+            if (!isSfxPlaying) {
+                sfxAudio.currentTime = 0;
+                sfxAudio.play().then(() => {
+                    isSfxPlaying = true;
+                    sfxIcon.textContent = '⏹️';
+                    sfxBtnText.textContent = '停止音效';
+                    sfxToggleBtn.classList.remove('bg-orange-500', 'hover:bg-orange-600');
+                    sfxToggleBtn.classList.add('bg-rose-600', 'hover:bg-rose-700', 'ring-2', 'ring-rose-300');
+                    showToast('👏 開始無限循環播放音效（再按一次停止）', 'success');
+                }).catch((err) => {
+                    console.error('音效播放失敗:', err);
+                    showToast('無法播放音效，請確認網路連線或瀏覽器音效權限', 'error');
+                });
+            } else {
+                sfxAudio.pause();
+                sfxAudio.currentTime = 0;
+                isSfxPlaying = false;
+                sfxIcon.textContent = '👏';
+                sfxBtnText.textContent = '播放音效';
+                sfxToggleBtn.classList.remove('bg-rose-600', 'hover:bg-rose-700', 'ring-2', 'ring-rose-300');
+                sfxToggleBtn.classList.add('bg-orange-500', 'hover:bg-orange-600');
+                showToast('⏹️ 已停止播放音效', 'info');
+            }
+        });
+
+        // 隨時調整音量大小（同步影響頒獎音樂與播放音效）
         volumeSlider.addEventListener('input', (e) => {
             const vol = parseFloat(e.target.value);
             awardAudio.volume = vol;
+            sfxAudio.volume = vol;
             const pct = Math.round(vol * 100);
             volumePercent.textContent = `${pct}%`;
 
