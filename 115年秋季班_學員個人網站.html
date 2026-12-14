@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>彰化社區大學｜讓AI解決我的生活大小事 — 學員個人網站成果展</title>
+  <!-- 引入 Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- 引入 Google Fonts: Noto Sans TC 與 Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans TC"', '"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace'],
+          },
+          colors: {
+            warmbg: '#F8FAFC',
+            brand: {
+              50: '#EEF2FF',
+              100: '#E0E7FF',
+              500: '#0D9488', // 知性藍綠 Teal-600
+              600: '#0F766E', // 深藍綠 Teal-700
+              700: '#1E3A8A', // 沉穩靛藍 Indigo-900
+            }
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-[#F6F8F9] text-slate-800 antialiased selection:bg-teal-600 selection:text-white min-h-screen flex flex-col">
+
+  <!-- 頂部裝飾光暈與頁首區塊 -->
+  <header class="relative overflow-hidden bg-gradient-to-br from-slate-900 via-indigo-950 to-teal-900 text-white shadow-lg">
+    <!-- 背景幾何科技感網格裝飾 -->
+    <div class="absolute inset-0 opacity-15 pointer-events-none" style="background-image: radial-gradient(#5eead4 1px, transparent 1px); background-size: 24px 24px;"></div>
+    <div class="absolute -top-24 -right-24 w-96 h-96 bg-teal-500/20 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute -bottom-24 -left-24 w-80 h-80 bg-indigo-500/25 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
+        
+        <!-- 左側標題與課程介紹 -->
+        <div class="space-y-3 max-w-2xl">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-teal-200 text-sm font-medium tracking-wide">
+            <svg class="w-4 h-4 text-teal-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+            </svg>
+            <span>彰化社區大學</span>
+          </div>
+          
+          <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white leading-tight">
+            讓AI解決我的生活大小事
+          </h1>
+          <p class="text-lg sm:text-xl text-teal-100/90 font-medium">
+            學員個人網站成果作品
+          </p>
+        </div>
+
+        <!-- 右側統計資訊卡片 -->
+        <div class="grid grid-cols-3 gap-3 sm:gap-4 shrink-0">
+          <!-- 總學員人數 -->
+          <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-4 sm:p-5 text-center shadow-inner">
+            <div class="text-xs sm:text-sm text-slate-300 font-medium mb-1">115年秋季班學員人數</div>
+            <div class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight" id="stat-total">26</div>
+          </div>
+          
+          <!-- 已上線網站 -->
+          <div class="bg-emerald-500/20 backdrop-blur-md border border-emerald-400/30 rounded-2xl p-4 sm:p-5 text-center shadow-inner">
+            <div class="text-xs sm:text-sm text-emerald-200 font-medium mb-1 flex items-center justify-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+              已建置學員人數
+            </div>
+            <div class="text-2xl sm:text-4xl font-extrabold text-emerald-300 tracking-tight" id="stat-online">23</div>
+          </div>
+
+          <!-- 建置中 -->
+          <div class="bg-amber-500/15 backdrop-blur-md border border-amber-400/25 rounded-2xl p-4 sm:p-5 text-center shadow-inner">
+            <div class="text-xs sm:text-sm text-amber-200 font-medium mb-1 flex items-center justify-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-amber-300"></span>
+              尚未建置學員人數
+            </div>
+            <div class="text-2xl sm:text-4xl font-extrabold text-amber-200 tracking-tight" id="stat-pending">3</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- 主要內容區塊 -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+    
+    <!-- 互動控制列：搜尋框 + 狀態篩選 + 隨機拜訪按鈕 -->
+    <section aria-label="篩選與搜尋工具列" class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-4 sm:p-5 mb-8">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        
+        <!-- 搜尋框 -->
+        <div class="relative flex-1 max-w-md">
+          <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">
+            <svg class="h-5 w-5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+            </svg>
+          </div>
+          <input
+            type="text"
+            id="search-input"
+            placeholder="搜尋座號（如 01、15）或學員姓名..."
+            class="block w-full pl-11 pr-10 py-3 bg-slate-50 border border-slate-200 rounded-xl text-base text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-teal-500 focus:bg-white transition-all"
+          />
+          <button
+            id="clear-search-btn"
+            type="button"
+            title="清除搜尋"
+            class="hidden absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-400 hover:text-slate-600"
+          >
+            <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- 狀態篩選按鈕群組 & 隨機拜訪按鈕 -->
+        <div class="flex flex-wrap items-center justify-between sm:justify-end gap-3">
+          
+          <!-- 狀態篩選 Tabs -->
+          <div class="inline-flex p-1 bg-slate-100 rounded-xl border border-slate-200/70" role="group" aria-label="網站狀態篩選">
+            <button
+              type="button"
+              data-filter="all"
+              class="filter-btn px-3.5 py-2 rounded-lg text-sm font-semibold transition-all bg-white text-teal-700 shadow-sm"
+            >
+              全部顯示 (26)
+            </button>
+            <button
+              type="button"
+              data-filter="online"
+              class="filter-btn px-3.5 py-2 rounded-lg text-sm font-semibold transition-all text-slate-600 hover:text-slate-900"
+            >
+              已建置 (23)
+            </button>
+            <button
+              type="button"
+              data-filter="pending"
+              class="filter-btn px-3.5 py-2 rounded-lg text-sm font-semibold transition-all text-slate-600 hover:text-slate-900"
+            >
+              尚未建置 (3)
+            </button>
+          </div>
+
+          <!-- 隨機逛逛學員網站按鈕 -->
+          <button
+            type="button"
+            id="random-visit-btn"
+            class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-teal-600 hover:from-indigo-700 hover:to-teal-700 active:scale-[0.98] text-white font-semibold text-sm sm:text-base shadow-md shadow-teal-600/20 transition-all cursor-pointer"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
+            </svg>
+            <span>隨機逛逛學員網站</span>
+          </button>
+        </div>
+
+      </div>
+
+      <!-- 篩選結果提示列 -->
+      <div class="mt-3 pt-3 border-t border-slate-100 flex items-center justify-between text-sm text-slate-500">
+        <span id="result-count-text">目前顯示全部 26 位學員資料</span>
+      </div>
+    </section>
+
+    <!-- 學員卡片網格容器 -->
+    <section aria-label="學員個人網站列表">
+      <div id="students-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+        <!-- 卡片將透過 JavaScript 動態渲染 -->
+      </div>
+
+      <!-- 查無資料時的友善提示 -->
+      <div id="empty-state" class="hidden bg-white rounded-2xl border border-slate-200 p-12 text-center my-6">
+        <div class="w-16 h-16 bg-slate-100 text-slate-400 rounded-full flex items-center justify-center mx-auto mb-4">
+          <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+        </div>
+        <h3 class="text-lg font-bold text-slate-800 mb-1">找不到符合條件的學員</h3>
+        <p class="text-slate-500 text-sm mb-5">請嘗試輸入其他座號或姓名關鍵字，或重設篩選條件。</p>
+        <button
+          type="button"
+          id="reset-all-btn"
+          class="px-5 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-medium text-sm transition-colors"
+        >
+          顯示全部 26 位學員
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 頁尾 -->
+  <footer class="bg-white border-t border-slate-200 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-500">
+      <div class="flex items-center gap-2 font-medium text-slate-700">
+        <span class="w-2.5 h-2.5 rounded-full bg-teal-600"></span>
+        <span>彰化社區大學 ｜ 課程：讓AI解決我的生活大小事</span>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- Toast 提示訊息容器（取代 alert()） -->
+  <div id="toast-container" class="fixed bottom-6 right-6 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- 隱藏的輔助輸入框，確保在所有 iFrame 環境下皆可穩定執行複製網址 -->
+  <textarea id="clipboard-helper" class="sr-only" aria-hidden="true"></textarea>
+
+  <script>
+    /**
+     * 彰化社區大學「讓AI解決我的生活大小事」完整學員名單資料（共 26 位）
+     */
+    const STUDENTS_DATA = [
+      { id: "01", name: "王麗珠", url: "https://lichuwang510-gif.github.io/AI/" },
+      { id: "02", name: "林雅慧", url: "https://gardenia668-max.github.io/AI/" },
+      { id: "03", name: "許芳榛", url: "https://susam35-ui.github.io/AI/" },
+      { id: "04", name: "曾玉美", url: null },
+      { id: "05", name: "黃鳳庭", url: "https://a0911087800-bot.github.io/AI/" },
+      { id: "06", name: "王淑貞", url: "https://believe0305-wq.github.io/AI/" },
+      { id: "07", name: "黃秋香", url: "https://a226875-source.github.io/AI/" },
+      { id: "08", name: "林麗華", url: "https://linda411109-cmyk.github.io/AI/" },
+      { id: "09", name: "鄭健彰", url: "https://jack08150526-wq.github.io/AI-1/" },
+      { id: "10", name: "楊秀姝", url: "https://cars7270-alt.github.io/AI/" },
+      { id: "11", name: "陳秀蓉", url: "https://chenhsiujung88-ops.github.io/AI/" },
+      { id: "12", name: "林筱雲", url: "https://nnnsmallcloud.github.io/AI/" },
+      { id: "13", name: "林奕儒", url: "https://chrissylin75510-hub.github.io/AI/" },
+      { id: "14", name: "謝幸吟", url: "https://tt594021-create.github.io/AI/" },
+      { id: "15", name: "許惠",   url: "https://eddie352-dot.github.io/AI/" },
+      { id: "16", name: "粘麗莉", url: "https://nice562800-art.github.io/AI/" },
+      { id: "17", name: "莊欽章", url: "https://lyllechuang.github.io/AI/" },
+      { id: "18", name: "施惠蓁", url: null },
+      { id: "19", name: "曾昭銘", url: "https://umingx-png.github.io/AI/" },
+      { id: "20", name: "廖德昭", url: "https://a0923373535-ai.github.io/AI/" },
+      { id: "21", name: "李森平", url: "https://s119719381-lang.github.io/AI/" },
+      { id: "22", name: "陸曉蘭", url: "https://luxiaolan5-coder.github.io/AI/" },
+      { id: "23", name: "林科鋐", url: "https://kehong960730-ai.github.io/AI/" },
+      { id: "24", name: "高士弘", url: "https://louis3849.github.io/AI/" },
+      { id: "25", name: "施慧玲", url: null },
+      { id: "26", name: "孫連雲", url: "https://ymsc231530.github.io/AI/" }
+    ];
+
+    // 狀態管理
+    let currentFilter = 'all'; // 'all' | 'online' | 'pending'
+    let searchQuery = '';
+
+    // DOM 元素參考
+    const gridEl = document.getElementById('students-grid');
+    const emptyStateEl = document.getElementById('empty-state');
+    const searchInputEl = document.getElementById('search-input');
+    const clearSearchBtnEl = document.getElementById('clear-search-btn');
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const randomVisitBtnEl = document.getElementById('random-visit-btn');
+    const resetAllBtnEl = document.getElementById('reset-all-btn');
+    const resultCountTextEl = document.getElementById('result-count-text');
+    const toastContainerEl = document.getElementById('toast-container');
+
+    /**
+     * 顯示精美 Toast 通知訊息
+     * @param {string} title - 標題文字
+     * @param {string} subtitle - 副標題說明
+     * @param {string} type - 'success' | 'info'
+     */
+    function showToast(title, subtitle = '', type = 'success') {
+      const toast = document.createElement('div');
+      const iconColor = type === 'success' ? 'text-emerald-400 bg-emerald-500/20' : 'text-teal-300 bg-teal-500/20';
+      const iconSvg = type === 'success'
+        ? `<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>`
+        : `<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>`;
+
+      toast.className = 'pointer-events-auto flex items-start gap-3 bg-slate-900/95 backdrop-blur-md text-white px-4 py-3.5 rounded-2xl shadow-xl border border-slate-700/80 max-w-sm transition-all duration-300 translate-y-2 opacity-0';
+      toast.innerHTML = `
+        <div class="p-1.5 rounded-xl shrink-0 ${iconColor}">
+          ${iconSvg}
+        </div>
+        <div class="text-sm">
+          <div class="font-bold text-white">${title}</div>
+          ${subtitle ? `<div class="text-slate-300 text-xs mt-0.5 break-all">${subtitle}</div>` : ''}
+        </div>
+      `;
+
+      toastContainerEl.appendChild(toast);
+
+      // 觸發進場動畫
+      requestAnimationFrame(() => {
+        toast.classList.remove('translate-y-2', 'opacity-0');
+      });
+
+      // 3 秒後自動淡出並移除
+      setTimeout(() => {
+        toast.classList.add('translate-y-2', 'opacity-0');
+        setTimeout(() => toast.remove(), 300);
+      }, 3000);
+    }
+
+    /**
+     * 複製網址到剪貼簿（使用相容性最高的 document.execCommand('copy')）
+     * @param {string} url - 要複製的網址
+     * @param {string} studentLabel - 學員座號與姓名
+     */
+    function copyStudentUrl(url, studentLabel) {
+      try {
+        const helper = document.getElementById('clipboard-helper');
+        helper.value = url;
+        helper.select();
+        helper.setSelectionRange(0, 99999);
+        const successful = document.execCommand('copy');
+        if (successful) {
+          showToast(`已複製 ${studentLabel} 的網址`, url, 'success');
+        } else {
+          showToast('複製失敗，請手動選取網址', url, 'info');
+        }
+      } catch (err) {
+        console.error('複製發生錯誤:', err);
+        showToast('無法自動複製，請點擊連結開啟瀏覽', url, 'info');
+      }
+    }
+
+    /**
+     * 簡化網址顯示文字（移除 https:// 以保持版面整潔）
+     * @param {string} url
+     */
+    function formatDisplayUrl(url) {
+      return url.replace(/^https?:\/\//, '');
+    }
+
+    /**
+     * 依據目前的搜尋關鍵字與狀態篩選並渲染卡片
+     */
+    function renderStudents() {
+      const normalizedQuery = searchQuery.trim().toLowerCase();
+
+      const filtered = STUDENTS_DATA.filter(student => {
+        const isOnline = Boolean(student.url);
+
+        // 1. 狀態篩選
+        if (currentFilter === 'online' && !isOnline) return false;
+        if (currentFilter === 'pending' && isOnline) return false;
+
+        // 2. 搜尋關鍵字比對（比對座號、去零座號、姓名）
+        if (normalizedQuery) {
+          const idMatch = student.id.includes(normalizedQuery) || String(Number(student.id)).includes(normalizedQuery);
+          const nameMatch = student.name.toLowerCase().includes(normalizedQuery);
+          return idMatch || nameMatch;
+        }
+
+        return true;
+      });
+
+      // 更新提示文字
+      if (normalizedQuery || currentFilter !== 'all') {
+        resultCountTextEl.textContent = `篩選結果：共找到 ${filtered.length} 位符合條件的學員`;
+      } else {
+        resultCountTextEl.textContent = `目前顯示全部 ${STUDENTS_DATA.length} 位學員資料`;
+      }
+
+      // 顯示空狀態或網格
+      if (filtered.length === 0) {
+        gridEl.innerHTML = '';
+        gridEl.classList.add('hidden');
+        emptyStateEl.classList.remove('hidden');
+        return;
+      }
+
+      emptyStateEl.classList.add('hidden');
+      gridEl.classList.remove('hidden');
+
+      // 生成卡片 HTML
+      gridEl.innerHTML = filtered.map(student => {
+        const isOnline = Boolean(student.url);
+
+        if (isOnline) {
+          const displayUrl = formatDisplayUrl(student.url);
+          return `
+            <article class="group bg-white rounded-2xl border border-slate-200/90 p-5 shadow-sm hover:shadow-xl hover:shadow-teal-900/5 hover:-translate-y-1 hover:border-teal-300 transition-all duration-300 flex flex-col justify-between">
+              <div>
+                <!-- 卡片頂部：座號徽章 + 狀態標籤 -->
+                <div class="flex items-center justify-between gap-2 mb-4">
+                  <span class="inline-flex items-center px-3 py-1 rounded-lg bg-indigo-50 text-indigo-800 border border-indigo-100 font-mono text-xs font-bold tracking-wider">
+                    NO. ${student.id}
+                  </span>
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200/70 text-xs font-semibold">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                    已建置
+                  </span>
+                </div>
+
+                <!-- 學員姓名（點擊姓名也可開新視窗前往） -->
+                <h2 class="text-xl sm:text-2xl font-bold text-slate-800 group-hover:text-teal-700 transition-colors mb-2">
+                  <a href="${student.url}" target="_blank" rel="noopener noreferrer" class="focus:outline-none focus:underline">
+                    ${student.name}
+                  </a>
+                </h2>
+
+                <!-- 網址預覽區 + 一鍵複製按鈕 -->
+                <div class="flex items-center justify-between gap-2 bg-slate-50 group-hover:bg-teal-50/40 border border-slate-200/70 rounded-xl px-3 py-2 mb-5 transition-colors">
+                  <a
+                    href="${student.url}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    title="${student.url}"
+                    class="text-xs font-mono text-slate-500 hover:text-teal-700 truncate flex-1"
+                  >
+                    ${displayUrl}
+                  </a>
+                  <button
+                    type="button"
+                    onclick="copyStudentUrl('${student.url}', '${student.id} ${student.name}')"
+                    title="複製個人網站網址"
+                    aria-label="複製 ${student.name} 的網站網址"
+                    class="p-1.5 rounded-lg text-slate-400 hover:text-teal-700 hover:bg-white shadow-none hover:shadow-sm transition-all shrink-0 cursor-pointer"
+                  >
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+
+              <!-- 主行動按鈕：開啟個人網站（務必開新視窗） -->
+              <a
+                href="${student.url}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-teal-600 hover:bg-teal-700 active:bg-teal-800 text-white font-semibold text-sm sm:text-base shadow-sm shadow-teal-600/15 transition-all"
+              >
+                <span>開啟個人網站</span>
+                <span aria-hidden="true" class="text-base leading-none transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>
+              </a>
+            </article>
+          `;
+        } else {
+          // 尚未建立網站之學員卡片
+          return `
+            <article class="bg-slate-50/90 rounded-2xl border border-dashed border-slate-300 p-5 flex flex-col justify-between opacity-90">
+              <div>
+                <!-- 卡片頂部：座號徽章 + 灰燈狀態標籤 -->
+                <div class="flex items-center justify-between gap-2 mb-4">
+                  <span class="inline-flex items-center px-3 py-1 rounded-lg bg-slate-200/70 text-slate-600 font-mono text-xs font-bold tracking-wider">
+                    NO. ${student.id}
+                  </span>
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-200/80 text-slate-600 text-xs font-semibold">
+                    <span class="w-2 h-2 rounded-full bg-slate-400"></span>
+                    尚未建置
+                  </span>
+                </div>
+
+                <!-- 學員姓名 -->
+                <h2 class="text-xl sm:text-2xl font-bold text-slate-600 mb-2">
+                  ${student.name}
+                </h2>
+
+                <!-- 狀態說明框 -->
+                <div class="flex items-center gap-2 bg-white/70 border border-slate-200/80 rounded-xl px-3 py-2 mb-5 text-xs text-slate-400">
+                  <svg class="w-4 h-4 shrink-0 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                  <span>網站建置中 / 尚未建立</span>
+                </div>
+              </div>
+
+              <!-- 禁用狀態按鈕 -->
+              <button
+                type="button"
+                disabled
+                aria-disabled="true"
+                class="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-slate-200/80 text-slate-400 font-semibold text-sm sm:text-base cursor-not-allowed select-none"
+              >
+                <span>網站建置中</span>
+              </button>
+            </article>
+          `;
+        }
+      }).join('');
+    }
+
+    /**
+     * 更新篩選按鈕的視覺啟用狀態
+     */
+    function updateFilterButtonsUI() {
+      filterBtns.forEach(btn => {
+        const isActive = btn.dataset.filter === currentFilter;
+        if (isActive) {
+          btn.classList.add('bg-white', 'text-teal-700', 'shadow-sm');
+          btn.classList.remove('text-slate-600', 'hover:text-slate-900');
+        } else {
+          btn.classList.remove('bg-white', 'text-teal-700', 'shadow-sm');
+          btn.classList.add('text-slate-600', 'hover:text-slate-900');
+        }
+      });
+    }
+
+    // 事件監聽：即時搜尋輸入
+    searchInputEl.addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      if (searchQuery.length > 0) {
+        clearSearchBtnEl.classList.remove('hidden');
+      } else {
+        clearSearchBtnEl.classList.add('hidden');
+      }
+      renderStudents();
+    });
+
+    // 事件監聽：清除搜尋按鈕
+    clearSearchBtnEl.addEventListener('click', () => {
+      searchQuery = '';
+      searchInputEl.value = '';
+      clearSearchBtnEl.classList.add('hidden');
+      searchInputEl.focus();
+      renderStudents();
+    });
+
+    // 事件監聽：狀態篩選按鈕切換
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentFilter = btn.dataset.filter;
+        updateFilterButtonsUI();
+        renderStudents();
+      });
+    });
+
+    // 事件監聽：重設所有篩選
+    resetAllBtnEl.addEventListener('click', () => {
+      searchQuery = '';
+      searchInputEl.value = '';
+      clearSearchBtnEl.classList.add('hidden');
+      currentFilter = 'all';
+      updateFilterButtonsUI();
+      renderStudents();
+    });
+
+    // 事件監聽：隨機逛逛學員網站（開啟新視窗）
+    randomVisitBtnEl.addEventListener('click', () => {
+      const onlineStudents = STUDENTS_DATA.filter(s => Boolean(s.url));
+      if (onlineStudents.length === 0) return;
+
+      const randomIndex = Math.floor(Math.random() * onlineStudents.length);
+      const chosen = onlineStudents[randomIndex];
+
+      showToast(
+        `正在為您開啟 ${chosen.id} ${chosen.name} 的網站`,
+        '已在新視窗開啟學員個人網頁 ↗',
+        'info'
+      );
+
+      // 以新視窗/分頁開啟
+      window.open(chosen.url, '_blank', 'noopener,noreferrer');
+    });
+
+    // 頁面載入後初始化渲染
+    document.addEventListener('DOMContentLoaded', () => {
+      renderStudents();
+    });
+  </script>
+</body>
+</html>
