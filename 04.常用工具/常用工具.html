@@ -1,40 +1,551 @@
-<html lang="zh-Hant"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<!DOCTYPE html>
+<html lang="zh-Hant" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>常用工具｜彰化社區大學 - 讓AI解決我的生活大小事</title>
+    <!-- 載入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 載入 Google Fonts (Noto Sans TC 與 Inter) 提升繁體中文閱讀舒適度 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <!-- 載入 Lucide Icons 圖示庫 -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans TC"', 'Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f0fdfa',
+                            100: '#ccfbf1',
+                            500: '#14b8a6',
+                            600: '#0d9488',
+                            700: '#0f766e',
+                            900: '#134e4a',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-900 dark:text-slate-100 transition-colors duration-300 min-h-screen flex flex-col selection:bg-teal-500 selection:text-white">
 
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>讓AI解決我的生活大小事_常用工具</title>
-</head><body>
-常用工具：<br>
-<br>
-ChatGPT <a target="openchatgpt" href="https://chatgpt.com/"><font color="blue"><u>https://chatgpt.com/</u></font></a><br>
-<br>
-Gimini <a target="opengimini" href="https://gemini.google.com/"><font color="blue"><u>https://gemini.google.com/</u></font></a><br>
-<br>
-Gimini <a target="opengithub" href="https://github.com/"><font color="blue"><u>https://github.com/</u></font></a><br>
-<br>
-線上影片影格擷取器 <a target="opennew" href="https://video-frame-extractor.com/"><font color="blue"><u>https://video-frame-extractor.com/</u></font></a><br>
-<br>
-線上調色板 <a target="opennew" href="https://color.adobe.com/zh/"><font color="blue"><u>https://color.adobe.com/zh/</u></font></a><br>
-<br>
-NotebookLM簡報轉可編輯PPT <a target="opennew" href="https://deckedit.com/zh-Hant"><font color="blue"><u>https://deckedit.com/zh-Hant</u></font></a><br>
-<br>
-Eechowave <a target="opennew" href="https://echowave.io/"><font color="blue"><u>https://echowave.io/</u></font></a><br>
-<br>
-Capcut <a target="opennew" href="https://www.capcut.com/"><font color="blue"><u>https://www.capcut.com/</u></font></a><br>
-<br>
-Pixverse <a target="opennew" href="https://app.pixverse.ai/"><font color="blue"><u>https://app.pixverse.ai/</u></font></a><br>
-<br>
-vidnozg <a target="opennew" href="https://tw.vidnoz.com/"><font color="blue"><u>https://tw.vidnoz.com/</u></font></a><br>
-<br>
-MP3切割 <a target="opennew" href="https://vocalremover.org/zh/cutter"><font color="blue"><u>https://vocalremover.org/zh/cutter</u></font></a><br>
-<br>
-SUNO音樂Usesuno下載<a target="opennew" href="https://usesuno.com/tools/downloader/"><font color="blue"><u>https://usesuno.com/tools/downloader/</u></font></a><br>
-<br>
-SUNO音樂AnyFetcher下載<a target="opennew" href="https://anyfetcher.com/zh-tw/tools/suno"><font color="blue"><u>https://anyfetcher.com/zh-tw/tools/suno</u></font></a><br>
-<br>
-SUNO歌詞下載器(srt)<a target="opennew" href="https://chromewebstore.google.com/detail/suno-lyric-downloader/hhplbhnaldbldkgfkcfjklfneggokijm?pli=1"><font color="blue"><u>https://chromewebstore.google.com/detail/suno-lyric-downloader/hhplbhnaldbldkgfkcfjklfneggokijm?pli=1</u></font></a><br>
-<br>
-SUNO音樂下載器(可用)<a target="opennew" href="https://sunodown.com/"><font color="blue"><u>https://sunodown.com/</u></font></a><br>
-<br>
+    <!-- 頂部導覽與標題區塊 -->
+    <header class="bg-gradient-to-br from-teal-700 via-teal-600 to-emerald-600 dark:from-slate-800 dark:via-teal-950 dark:to-slate-900 text-white shadow-lg relative overflow-hidden">
+        <!-- 裝飾背景圓圈 -->
+        <div class="absolute top-0 right-0 -mr-20 -mt-20 w-72 h-72 rounded-full bg-white/10 blur-2xl pointer-events-none"></div>
+        <div class="absolute bottom-0 left-0 -ml-20 -mb-20 w-64 h-64 rounded-full bg-teal-300/10 blur-xl pointer-events-none"></div>
 
-</body></html>
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 relative z-10">
+            <!-- 頂部功能列：學校標籤 & 深淺色切換按鈕 -->
+            <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+                <div class="inline-flex items-center gap-2 bg-white/15 backdrop-blur-md border border-white/25 px-4 py-1.5 rounded-full text-sm sm:text-base font-medium shadow-sm">
+                    <i data-lucide="graduation-cap" class="w-5 h-5 text-amber-300"></i>
+                    <span>彰化社區大學</span>
+                </div>
 
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <!-- 字體大小切換 (貼心學員設計) -->
+                    <button id="fontSizeToggle" type="button" class="inline-flex items-center gap-1.5 bg-white/15 hover:bg-white/25 active:scale-95 backdrop-blur-md border border-white/25 px-3.5 py-2 rounded-xl text-sm font-medium transition cursor-pointer" title="切換大字體模式">
+                        <i data-lucide="type" class="w-4 h-4"></i>
+                        <span id="fontSizeLabel">標準字體</span>
+                    </button>
+                    <!-- 深淺色模式切換 -->
+                    <button id="themeToggle" type="button" class="inline-flex items-center gap-1.5 bg-white/15 hover:bg-white/25 active:scale-95 backdrop-blur-md border border-white/25 px-3.5 py-2 rounded-xl text-sm font-medium transition cursor-pointer" title="切換深色/淺色模式">
+                        <i id="themeIcon" data-lucide="moon" class="w-4 h-4"></i>
+                        <span id="themeLabel" class="hidden sm:inline">深色模式</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 課程名稱與主標題 -->
+            <div class="space-y-3">
+                <p class="text-teal-100 dark:text-teal-300 text-lg sm:text-xl font-medium tracking-wide flex items-center gap-2">
+                    <i data-lucide="sparkles" class="w-5 h-5 text-amber-300 shrink-0"></i>
+                    <span>課程：讓AI解決我的生活大小事</span>
+                </p>
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                    <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-white">
+                        常用工具
+                    </h1>
+
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 主要內容區 -->
+    <main class="flex-grow max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        
+        <!-- 搜尋與分類控制面板 -->
+        <section class="bg-white dark:bg-slate-800 rounded-2xl shadow-sm border border-slate-200/80 dark:border-slate-700 p-4 sm:p-6 mb-8">
+            <div class="flex flex-col md:flex-row gap-4 items-stretch md:items-center justify-between mb-5">
+                <!-- 搜尋輸入框 -->
+                <div class="relative flex-grow">
+                    <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-slate-400">
+                        <i data-lucide="search" class="w-5 h-5"></i>
+                    </div>
+                    <input 
+                        type="text" 
+                        id="searchInput" 
+                        placeholder="輸入工具名稱或功能關鍵字（例如：簡報、SUNO、剪輯、調色...）" 
+                        class="w-full pl-11 pr-10 py-3 bg-slate-100/80 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-700 rounded-xl text-base text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-transparent transition"
+                    >
+                    <button id="clearSearchBtn" type="button" class="hidden absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 cursor-pointer" title="清除搜尋">
+                        <i data-lucide="x-circle" class="w-5 h-5"></i>
+                    </button>
+                </div>
+
+                <!-- 顯示工具總數統計 -->
+                <div class="flex items-center justify-between md:justify-end gap-3 text-sm text-slate-500 dark:text-slate-400 shrink-0 px-1">
+                    <span>目前顯示：<strong id="toolCount" class="text-teal-600 dark:text-teal-400 text-base">13</strong> 項工具</span>
+                </div>
+            </div>
+
+            <!-- 分類篩選按鈕列 -->
+            <div id="categoryFilters" class="flex flex-wrap gap-2" role="tablist" aria-label="工具分類篩選">
+                <!-- 由 JavaScript 動態產生分類按鈕 -->
+            </div>
+        </section>
+
+        <!-- 工具卡片網格 -->
+        <section id="toolsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" aria-live="polite">
+            <!-- 由 JavaScript 動態渲染工具卡片 -->
+        </section>
+
+        <!-- 查無結果提示區塊 -->
+        <div id="emptyState" class="hidden text-center py-16 px-4 bg-white dark:bg-slate-800 rounded-2xl border border-dashed border-slate-300 dark:border-slate-700">
+            <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-slate-100 dark:bg-slate-700 text-slate-400 mb-4">
+                <i data-lucide="search-x" class="w-8 h-8"></i>
+            </div>
+            <h3 class="text-xl font-bold text-slate-700 dark:text-slate-200 mb-2">找不到符合條件的工具</h3>
+            <p class="text-slate-500 dark:text-slate-400 mb-6">請嘗試輸入其他關鍵字，或點選下方按鈕顯示全部工具。</p>
+            <button id="resetFilterBtn" type="button" class="inline-flex items-center gap-2 bg-teal-600 hover:bg-teal-700 text-white font-medium px-6 py-3 rounded-xl shadow-sm transition cursor-pointer">
+                <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                <span>顯示全部工具</span>
+            </button>
+        </div>
+
+    </main>
+
+    <!-- 頁尾資訊 -->
+    <footer class="bg-white dark:bg-slate-800/80 border-t border-slate-200 dark:border-slate-800 mt-12">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 text-center">
+            <p class="text-slate-600 dark:text-slate-300 font-medium text-base">
+                彰化社區大學｜讓AI解決我的生活大小事 常用工具
+            </p>
+        </div>
+    </footer>
+
+    <!-- Toast 複製成功通知浮動提示 -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-slate-900 dark:bg-teal-600 text-white px-5 py-3.5 rounded-2xl shadow-xl flex items-center gap-3 border border-slate-700 dark:border-teal-400">
+            <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-400 dark:text-white shrink-0"></i>
+            <div>
+                <p id="toastTitle" class="font-bold text-sm">網址已複製！</p>
+                <p id="toastDesc" class="text-xs text-slate-300 dark:text-teal-100">可直接貼上分享給同學使用</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 工具資料陣列（嚴格保留所有指定名稱與正確網址）
+        const toolsData = [
+            {
+                id: 1,
+                name: "ChatGPT",
+                url: "https://chatgpt.com/",
+                category: "AI 對話與協作",
+                description: "最受歡迎的 AI 智慧助理，協助文案撰寫、日常問答、翻譯與靈感發想。",
+                icon: "message-square-sparkles",
+                badgeColor: "bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-300"
+            },
+            {
+                id: 2,
+                name: "Gimini",
+                subtitle: "Google Gemini",
+                url: "https://gemini.google.com/",
+                category: "AI 對話與協作",
+                description: "Google 推出的多模態 AI 助手，能整合搜尋資訊、分析圖片並協助規劃生活大小事。",
+                icon: "sparkles",
+                badgeColor: "bg-blue-100 text-blue-800 dark:bg-blue-900/50 dark:text-blue-300"
+            },
+            {
+                id: 3,
+                name: "GitHUB",
+                url: "https://github.com/",
+                category: "開發與資源",
+                description: "全球最大的程式專案託管與開源資源平台，可探索豐富的 AI 專案與網頁範例。",
+                icon: "github",
+                badgeColor: "bg-slate-200 text-slate-800 dark:bg-slate-700 dark:text-slate-200"
+            },
+            {
+                id: 4,
+                name: "線上影片影格擷取器",
+                url: "https://video-frame-extractor.com/",
+                category: "影音剪輯與生成",
+                description: "免安裝軟體，直接從影片中精準擷取高畫質單張畫面並儲存為圖片。",
+                icon: "film",
+                badgeColor: "bg-purple-100 text-purple-800 dark:bg-purple-900/50 dark:text-purple-300"
+            },
+            {
+                id: 5,
+                name: "線上調色板",
+                subtitle: "Adobe Color",
+                url: "https://color.adobe.com/zh/",
+                category: "設計與簡報",
+                description: "專業色彩搭配靈感工具，輕鬆找出和諧配色方案，讓海報與簡報質感大升級。",
+                icon: "palette",
+                badgeColor: "bg-pink-100 text-pink-800 dark:bg-pink-900/50 dark:text-pink-300"
+            },
+            {
+                id: 6,
+                name: "NotebookLM簡報轉可編輯PPT",
+                subtitle: "DeckEdit",
+                url: "https://deckedit.com/zh-Hant",
+                category: "設計與簡報",
+                description: "將 NotebookLM 生成的簡報或文件快速轉換為可自由修改文字與版面的 PowerPoint 檔案。",
+                icon: "presentation",
+                badgeColor: "bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-300"
+            },
+            {
+                id: 7,
+                name: "Eechowave",
+                url: "https://echowave.io/",
+                category: "影音剪輯與生成",
+                description: "線上影音編輯工具，可為音檔加上動態聲波動畫、字幕與背景，輕鬆製作社群影片。",
+                icon: "audio-waveform",
+                badgeColor: "bg-purple-100 text-purple-800 dark:bg-purple-900/50 dark:text-purple-300"
+            },
+            {
+                id: 8,
+                name: "Capcut",
+                subtitle: "剪映國際版",
+                url: "https://www.capcut.com/",
+                category: "影音剪輯與生成",
+                description: "功能強大的線上與跨平台影片剪輯神器，內建自動字幕、濾鏡與豐富範本。",
+                icon: "scissors",
+                badgeColor: "bg-purple-100 text-purple-800 dark:bg-purple-900/50 dark:text-purple-300"
+            },
+            {
+                id: 9,
+                name: "Pixverse",
+                url: "https://app.pixverse.ai/",
+                category: "影音剪輯與生成",
+                description: "AI 影片生成平台，只要輸入文字提示詞或上傳靜態照片，就能讓畫面生動動起來。",
+                icon: "clapperboard",
+                badgeColor: "bg-purple-100 text-purple-800 dark:bg-purple-900/50 dark:text-purple-300"
+            },
+            {
+                id: 10,
+                name: "vidnoz",
+                url: "https://tw.vidnoz.com/",
+                category: "影音剪輯與生成",
+                description: "AI 虛擬主播與影片創作工具，支援多國語音合成與數位人像解說影片製作。",
+                icon: "video",
+                badgeColor: "bg-purple-100 text-purple-800 dark:bg-purple-900/50 dark:text-purple-300"
+            },
+            {
+                id: 11,
+                name: "MP3切割",
+                subtitle: "VocalRemover Cutter",
+                url: "https://vocalremover.org/zh/cutter",
+                category: "音訊與音樂工具",
+                description: "免下載的線上音訊剪輯器，支援淡入淡出效果，輕鬆裁切手機鈴聲或背景音樂片段。",
+                icon: "music",
+                badgeColor: "bg-cyan-100 text-cyan-800 dark:bg-cyan-900/50 dark:text-cyan-300"
+            },
+            {
+                id: 12,
+                name: "SUNO歌詞下載器(srt)",
+                url: "https://chromewebstore.google.com/detail/suno-lyric-downloader/hhplbhnaldbldkgfkcfjklfneggokijm?pli=1",
+                category: "音訊與音樂工具",
+                description: "Chrome 瀏覽器擴充套件，一鍵匯出 SUNO AI 歌曲的時間軸字幕檔（.srt），方便上字幕。",
+                icon: "file-text",
+                badgeColor: "bg-cyan-100 text-cyan-800 dark:bg-cyan-900/50 dark:text-cyan-300"
+            },
+            {
+                id: 13,
+                name: "SUNO音樂下載器(mp3)",
+                url: "https://sunodown.com/",
+                category: "音訊與音樂工具",
+                description: "貼上 SUNO 歌曲分享連結，即可快速將創作的 AI 音樂下載保存為 MP3 音訊檔。",
+                icon: "download",
+                badgeColor: "bg-cyan-100 text-cyan-800 dark:bg-cyan-900/50 dark:text-cyan-300"
+            }
+        ];
+
+        // 分類清單
+        const categories = [
+            "全部工具",
+            "AI 對話與協作",
+            "影音剪輯與生成",
+            "設計與簡報",
+            "音訊與音樂工具",
+            "開發與資源"
+        ];
+
+        // 應用程式狀態
+        let currentCategory = "全部工具";
+        let searchQuery = "";
+        let isLargeFont = false;
+        let toastTimeout = null;
+
+        // DOM 元素參照
+        const categoryFiltersEl = document.getElementById("categoryFilters");
+        const toolsGridEl = document.getElementById("toolsGrid");
+        const emptyStateEl = document.getElementById("emptyState");
+        const searchInputEl = document.getElementById("searchInput");
+        const clearSearchBtnEl = document.getElementById("clearSearchBtn");
+        const resetFilterBtnEl = document.getElementById("resetFilterBtn");
+        const toolCountEl = document.getElementById("toolCount");
+        const themeToggleEl = document.getElementById("themeToggle");
+        const themeIconEl = document.getElementById("themeIcon");
+        const themeLabelEl = document.getElementById("themeLabel");
+        const fontSizeToggleEl = document.getElementById("fontSizeToggle");
+        const fontSizeLabelEl = document.getElementById("fontSizeLabel");
+        const toastEl = document.getElementById("toast");
+        const toastTitleEl = document.getElementById("toastTitle");
+
+        // 初始化分類按鈕
+        function renderCategories() {
+            categoryFiltersEl.innerHTML = categories.map(cat => {
+                const isActive = cat === currentCategory;
+                const count = cat === "全部工具" 
+                    ? toolsData.length 
+                    : toolsData.filter(t => t.category === cat).length;
+
+                return `
+                    <button 
+                        type="button"
+                        data-category="${cat}"
+                        class="category-btn inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm sm:text-base font-medium transition-all cursor-pointer ${
+                            isActive 
+                            ? 'bg-teal-600 text-white shadow-md shadow-teal-600/20 scale-[1.02]' 
+                            : 'bg-slate-100 dark:bg-slate-700/70 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
+                        }"
+                    >
+                        <span>${cat}</span>
+                        <span class="text-xs px-1.5 py-0.5 rounded-full ${
+                            isActive 
+                            ? 'bg-white/25 text-white' 
+                            : 'bg-slate-200/80 dark:bg-slate-600 text-slate-600 dark:text-slate-300'
+                        }">${count}</span>
+                    </button>
+                `;
+            }).join("");
+
+            // 綁定點擊事件
+            document.querySelectorAll(".category-btn").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    currentCategory = btn.dataset.category;
+                    renderCategories();
+                    renderTools();
+                });
+            });
+        }
+
+        // 渲染工具卡片
+        function renderTools() {
+            const query = searchQuery.trim().toLowerCase();
+            
+            const filtered = toolsData.filter(tool => {
+                const matchCategory = currentCategory === "全部工具" || tool.category === currentCategory;
+                const matchSearch = !query || 
+                    tool.name.toLowerCase().includes(query) ||
+                    (tool.subtitle && tool.subtitle.toLowerCase().includes(query)) ||
+                    tool.description.toLowerCase().includes(query) ||
+                    tool.category.toLowerCase().includes(query) ||
+                    tool.url.toLowerCase().includes(query);
+                return matchCategory && matchSearch;
+            });
+
+            toolCountEl.textContent = filtered.length;
+
+            if (filtered.length === 0) {
+                toolsGridEl.classList.add("hidden");
+                emptyStateEl.classList.remove("hidden");
+                return;
+            }
+
+            toolsGridEl.classList.remove("hidden");
+            emptyStateEl.classList.add("hidden");
+
+            const titleSizeClass = isLargeFont ? "text-2xl" : "text-xl";
+            const descSizeClass = isLargeFont ? "text-lg" : "text-base";
+
+            toolsGridEl.innerHTML = filtered.map(tool => {
+                // 簡化顯示的網域預覽
+                let displayUrl = tool.url.replace(/^https?:\/\//, '').replace(/\/$/, '');
+                if (displayUrl.length > 36) {
+                    displayUrl = displayUrl.substring(0, 36) + '...';
+                }
+
+                return `
+                    <article class="group relative bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700/80 shadow-sm hover:shadow-xl hover:border-teal-400 dark:hover:border-teal-500 transition-all duration-300 flex flex-col justify-between overflow-hidden hover:-translate-y-1">
+                        <!-- 頂部裝飾色條 -->
+                        <div class="h-1.5 w-full bg-gradient-to-r from-teal-500 to-emerald-400 opacity-80 group-hover:opacity-100 transition-opacity"></div>
+
+                        <div class="p-6 flex-grow flex flex-col">
+                            <!-- 卡片標頭：圖示與分類標籤 -->
+                            <div class="flex items-start justify-between gap-3 mb-4">
+                                <div class="w-12 h-12 rounded-xl bg-teal-50 dark:bg-teal-900/40 text-teal-600 dark:text-teal-400 flex items-center justify-center shrink-0 group-hover:scale-110 group-hover:bg-teal-600 group-hover:text-white transition-all duration-300">
+                                    <i data-lucide="${tool.icon}" class="w-6 h-6"></i>
+                                </div>
+                                <span class="text-xs font-semibold px-3 py-1 rounded-full ${tool.badgeColor}">
+                                    ${tool.category}
+                                </span>
+                            </div>
+
+                            <!-- 工具標題（使用 <a> 標籤並強制 target="_blank" 開啟新視窗） -->
+                            <h2 class="${titleSizeClass} font-bold text-slate-800 dark:text-white mb-1.5 group-hover:text-teal-600 dark:group-hover:text-teal-400 transition-colors">
+                                <a href="${tool.url}" target="_blank" rel="noopener noreferrer" class="focus:outline-none">
+                                    <span class="absolute inset-0 z-0" aria-hidden="true"></span>
+                                    ${tool.name}
+                                    ${tool.subtitle ? `<span class="block text-xs font-normal text-slate-400 dark:text-slate-400 mt-0.5">${tool.subtitle}</span>` : ''}
+                                </a>
+                            </h2>
+
+                            <!-- 功能說明 -->
+                            <p class="${descSizeClass} text-slate-600 dark:text-slate-300 leading-relaxed mb-5 flex-grow">
+                                ${tool.description}
+                            </p>
+
+                            <!-- 網址預覽列 -->
+                            <div class="text-xs text-slate-400 dark:text-slate-500 font-mono truncate bg-slate-50 dark:bg-slate-900/60 px-3 py-1.5 rounded-lg border border-slate-100 dark:border-slate-700/50 mb-4">
+                                ${displayUrl}
+                            </div>
+
+                            <!-- 底部按鈕操作列 (z-10 確保複製按鈕可獨立點擊不觸發整張卡片連結) -->
+                            <div class="relative z-10 flex items-center gap-2.5 pt-2 border-t border-slate-100 dark:border-slate-700/70">
+                                <a 
+                                    href="${tool.url}" 
+                                    target="_blank" 
+                                    rel="noopener noreferrer"
+                                    class="flex-grow inline-flex items-center justify-center gap-2 bg-teal-600 hover:bg-teal-700 active:scale-95 text-white font-semibold py-2.5 px-4 rounded-xl shadow-sm transition text-sm sm:text-base"
+                                >
+                                    <span>開啟工具</span>
+                                    <i data-lucide="external-link" class="w-4 h-4"></i>
+                                </a>
+                                <button 
+                                    type="button"
+                                    onclick="copyToolUrl('${tool.url}', '${tool.name}')"
+                                    class="inline-flex items-center justify-center p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-700 dark:hover:bg-slate-600 text-slate-600 dark:text-slate-200 active:scale-95 transition cursor-pointer"
+                                    title="複製「${tool.name}」網址"
+                                    aria-label="複製 ${tool.name} 網址"
+                                >
+                                    <i data-lucide="copy" class="w-5 h-5"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join("");
+
+            // 重新渲染 Lucide 圖示
+            if (window.lucide) {
+                lucide.createIcons();
+            }
+        }
+
+        // 複製網址功能 (相容 iframe 環境的 execCommand 備援機制)
+        function copyToolUrl(url, name) {
+            try {
+                const textArea = document.createElement("textarea");
+                textArea.value = url;
+                textArea.style.position = "fixed";
+                textArea.style.left = "-9999px";
+                document.body.appendChild(textArea);
+                textArea.select();
+                document.execCommand("copy");
+                document.body.removeChild(textArea);
+                showToast(`已複製「${name}」網址！`);
+            } catch (err) {
+                console.error("複製失敗:", err);
+                showToast("複製失敗，請手動選取網址");
+            }
+        }
+
+        // 顯示 Toast 提示訊息
+        function showToast(title) {
+            toastTitleEl.textContent = title;
+            toastEl.classList.remove("translate-y-24", "opacity-0");
+            
+            if (toastTimeout) clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toastEl.classList.add("translate-y-24", "opacity-0");
+            }, 2600);
+        }
+
+        // 搜尋事件監聽
+        searchInputEl.addEventListener("input", (e) => {
+            searchQuery = e.target.value;
+            if (searchQuery.length > 0) {
+                clearSearchBtnEl.classList.remove("hidden");
+            } else {
+                clearSearchBtnEl.classList.add("hidden");
+            }
+            renderTools();
+        });
+
+        // 清除搜尋按鈕
+        clearSearchBtnEl.addEventListener("click", () => {
+            searchQuery = "";
+            searchInputEl.value = "";
+            clearSearchBtnEl.classList.add("hidden");
+            searchInputEl.focus();
+            renderTools();
+        });
+
+        // 重設篩選條件按鈕
+        resetFilterBtnEl.addEventListener("click", () => {
+            currentCategory = "全部工具";
+            searchQuery = "";
+            searchInputEl.value = "";
+            clearSearchBtnEl.classList.add("hidden");
+            renderCategories();
+            renderTools();
+        });
+
+        // 深色 / 淺色模式切換
+        themeToggleEl.addEventListener("click", () => {
+            const htmlEl = document.documentElement;
+            const isDark = htmlEl.classList.toggle("dark");
+            
+            if (isDark) {
+                themeIconEl.setAttribute("data-lucide", "sun");
+                themeLabelEl.textContent = "淺色模式";
+            } else {
+                themeIconEl.setAttribute("data-lucide", "moon");
+                themeLabelEl.textContent = "深色模式";
+            }
+            if (window.lucide) {
+                lucide.createIcons();
+            }
+        });
+
+        // 字體大小切換（方便社區大學學員閱讀）
+        fontSizeToggleEl.addEventListener("click", () => {
+            isLargeFont = !isLargeFont;
+            fontSizeLabelEl.textContent = isLargeFont ? "加大字體" : "標準字體";
+            renderTools();
+        });
+
+        // 網頁載入完成後初始化
+        window.addEventListener("DOMContentLoaded", () => {
+            renderCategories();
+            renderTools();
+            if (window.lucide) {
+                lucide.createIcons();
+            }
+        });
+    </script>
+</body>
+</html>
