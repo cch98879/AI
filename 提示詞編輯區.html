@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>讓AI解決我的生活大小事_提示詞編輯區</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 20px;
+  font-family: "Microsoft JhengHei", sans-serif;
+  background: #f4f6f9;
+  color: #333;
+}
+
+.container {
+  max-width: 1500px;
+  margin: auto;
+}
+
+h1 {
+  text-align: center;
+  margin: 10px 0 25px;
+  color: #26364a;
+}
+
+.panels {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.panel {
+  background: white;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+  min-width: 0;
+}
+
+.panel h2 {
+  margin-top: 0;
+  font-size: 21px;
+}
+
+.left-title {
+  color: #1769aa;
+}
+
+.right-title {
+  color: #26834a;
+}
+
+textarea {
+  width: 100%;
+  height: 65vh;
+  min-height: 400px;
+  padding: 15px;
+  font-size: 17px;
+  line-height: 1.7;
+  font-family: "Microsoft JhengHei", sans-serif;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  resize: vertical;
+  outline: none;
+}
+
+textarea:focus {
+  border-color: #3985d6;
+}
+
+.code-area {
+  display: flex;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px;
+  font-size: 16px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+button {
+  padding: 12px 25px;
+  font-size: 16px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  background: #1769aa;
+  color: white;
+}
+
+button:hover {
+  background: #0d4f85;
+}
+
+button:disabled {
+  background: #999;
+  cursor: not-allowed;
+}
+
+.status {
+  margin-top: 12px;
+  min-height: 25px;
+  font-size: 14px;
+}
+
+.info {
+  margin-top: 10px;
+  font-size: 13px;
+  color: #777;
+}
+
+@media (max-width: 800px) {
+
+  body {
+    padding: 10px;
+  }
+
+  .panels {
+    grid-template-columns: 1fr;
+  }
+
+  textarea {
+    height: 400px;
+  }
+
+  .code-area {
+    flex-direction: column;
+  }
+
+  button {
+    width: 100%;
+  }
+
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <h1>讓AI解決我的生活大小事_提示詞編輯區</h1>
+
+  <div class="panels">
+
+    <!-- 左側：李信賢 -->
+    <section class="panel">
+
+      <h2 class="left-title">老師提供提示詞(Prompt)</h2>
+
+      <textarea
+        id="leftText"
+        placeholder="請輸入..."
+      ></textarea>
+
+      <div class="code-area">
+
+
+
+        <button
+          id="saveButton"
+          onclick="savePrompt()"
+        >
+          老師送出提示詞
+        </button>
+		
+		<input
+          id="verificationCode"
+          type="password"
+          placeholder="請老師輸入送出驗證碼"
+          autocomplete="off"
+        >
+		
+
+      </div>
+
+      <div id="saveStatus" class="status">
+        等待載入資料……
+      </div>
+
+
+    </section>
+
+
+    <!-- 右側：黃有朋 -->
+    <section class="panel">
+
+      <h2 class="right-title">學員修改提示詞(Prompt)</h2>
+
+      <textarea
+        id="rightText"
+        placeholder="可依據左側老師提供的提示詞做一點修改..."
+      ></textarea>
+
+    </section>
+
+  </div>
+
+</div>
+
+
+<!-- 隱藏表單及 iframe：用於跨網域儲存 -->
+<iframe
+  name="saveFrame"
+  id="saveFrame"
+  style="display:none"
+></iframe>
+
+<form
+  id="saveForm"
+  method="POST"
+  target="saveFrame"
+  style="display:none"
+>
+</form>
+
+
+<script>
+
+// ========================================
+// 1. Google Apps Script API 設定
+// ========================================
+
+// 將這裡替換成你部署後的 Apps Script 網址
+const API_URL = "https://script.google.com/macros/s/AKfycbxqqH5aZD5iUGhavdBYUnskVmLm-s132d5ZixVasqLv1Ycx6-N5EiMc3r6Ks0feMiN4/exec";
+
+// 自動同步間隔：5 秒
+const REFRESH_INTERVAL = 5000;
+
+
+// ========================================
+// 2. 網頁狀態
+// ========================================
+
+const leftText = document.getElementById("leftText");
+const rightText = document.getElementById("rightText");
+
+const verificationCode =
+  document.getElementById("verificationCode");
+
+const saveButton =
+  document.getElementById("saveButton");
+
+const saveStatus =
+  document.getElementById("saveStatus");
+
+let lastServerContent = "";
+let isDirty = false;
+
+let pendingRequestId = "";
+let checkingRequestId = "";
+
+
+// ========================================
+// 3. JSONP 讀取 API
+// ========================================
+
+function jsonpRequest(params) {
+
+  return new Promise((resolve, reject) => {
+
+    const callbackName =
+      "promptCallback_" +
+      Date.now() +
+      "_" +
+      Math.random().toString(36).substring(2);
+
+    const script = document.createElement("script");
+
+    const query = new URLSearchParams({
+      ...params,
+      callback: callbackName,
+      timestamp: Date.now()
+    });
+
+    const timer = setTimeout(() => {
+
+      cleanup();
+
+      reject(new Error("連線逾時，請稍後再試。"));
+
+    }, 12000);
+
+    function cleanup() {
+
+      clearTimeout(timer);
+
+      delete window[callbackName];
+
+      script.remove();
+
+    }
+
+    window[callbackName] = function(data) {
+
+      cleanup();
+
+      resolve(data);
+
+    };
+
+    script.onerror = function() {
+
+      cleanup();
+
+      reject(new Error("無法連接 Google Apps Script。"));
+
+    };
+
+    script.src = API_URL + "?" + query.toString();
+
+    document.body.appendChild(script);
+
+  });
+
+}
+
+
+// ========================================
+// 4. 讀取 Google 文件
+// ========================================
+
+async function refreshFromServer() {
+
+  if (isDirty) return;
+
+  try {
+
+    const result = await jsonpRequest({
+      action: "read"
+    });
+
+    if (!result.success) {
+
+      saveStatus.textContent =
+        "讀取失敗：" + result.message;
+
+      return;
+
+    }
+
+    // 再次確認使用者是否已開始編輯
+    if (isDirty) return;
+
+    const content = result.content || "";
+
+    if (content !== lastServerContent) {
+
+      leftText.value = content;
+
+      lastServerContent = content;
+
+    }
+
+    saveStatus.textContent =
+      "已同步最新資料｜每 5 秒自動更新";
+
+  } catch (error) {
+
+    saveStatus.textContent =
+      "讀取資料失敗：" + error.message;
+
+  }
+
+}
+
+
+// ========================================
+// 5. 偵測左側文字修改
+// ========================================
+
+leftText.addEventListener("input", function() {
+
+  isDirty = leftText.value !== lastServerContent;
+
+  if (isDirty) {
+
+    saveStatus.textContent =
+      "內容尚未儲存，請輸入驗證碼後儲存。";
+
+  } else {
+
+    saveStatus.textContent =
+      "內容與雲端資料相同。";
+
+  }
+
+});
+
+
+// ========================================
+// 6. 儲存提示詞
+// ========================================
+
+function savePrompt() {
+
+  const content = leftText.value;
+
+  const code = verificationCode.value.trim();
+
+  if (API_URL.includes("請在這裡")) {
+
+    alert("請先設定 Google Apps Script API 網址！");
+
+    return;
+
+  }
+
+  if (!code) {
+
+    alert("請輸入送出驗證碼！");
+
+    verificationCode.focus();
+
+    return;
+
+  }
+
+  if (!isDirty) {
+
+    alert("目前沒有需要儲存的修改內容。");
+
+    return;
+
+  }
+
+  if (!confirm("確定更新左側提示詞嗎？")) {
+
+    return;
+
+  }
+
+  const requestId =
+    "r" + Date.now() +
+    "_" + Math.random().toString(36).substring(2, 10);
+
+  pendingRequestId = requestId;
+  checkingRequestId = "";
+
+  saveButton.disabled = true;
+
+  saveStatus.textContent = "正在儲存，請稍候……";
+
+  const form = document.getElementById("saveForm");
+
+  form.action = API_URL;
+
+  form.innerHTML = "";
+
+  const fields = {
+
+    action: "save",
+
+    requestId: requestId,
+
+    content: content,
+
+    verificationCode: code
+
+  };
+
+  Object.keys(fields).forEach(function(key) {
+
+    const input = document.createElement("input");
+
+    input.type = "hidden";
+
+    input.name = key;
+
+    input.value = fields[key];
+
+    form.appendChild(input);
+
+  });
+
+  // 透過隱藏 iframe 送出 POST
+  form.submit();
+
+  // 備援檢查，避免 iframe 載入事件未觸發
+  setTimeout(function() {
+
+    checkSaveStatus(requestId, content, 0);
+
+  }, 1500);
+
+}
+
+
+// ========================================
+// 7. 等待 Google Apps Script 儲存結果
+// ========================================
+
+document.getElementById("saveFrame").addEventListener(
+  "load",
+  function() {
+
+    if (!pendingRequestId) return;
+
+    const requestId = pendingRequestId;
+
+    checkSaveStatus(
+      requestId,
+      leftText.value,
+      0
+    );
+
+  }
+);
+
+
+async function checkSaveStatus(requestId, submittedContent, attempt) {
+
+  if (requestId !== pendingRequestId) return;
+
+  // 防止 iframe load 與備援檢查重複執行
+  if (checkingRequestId === requestId) return;
+
+  checkingRequestId = requestId;
+
+  try {
+
+    const result = await jsonpRequest({
+
+      action: "status",
+
+      requestId: requestId
+
+    });
+
+    checkingRequestId = "";
+
+    if (requestId !== pendingRequestId) return;
+
+    if (result.pending && attempt < 12) {
+
+      setTimeout(function() {
+
+        checkSaveStatus(
+          requestId,
+          submittedContent,
+          attempt + 1
+        );
+
+      }, 800);
+
+      return;
+
+    }
+
+    if (result.success) {
+
+      lastServerContent = submittedContent;
+
+      // 如果儲存期間使用者又修改了文字，不覆蓋新內容
+      isDirty = leftText.value !== submittedContent;
+
+      saveStatus.textContent =
+        "儲存成功！已更新 Google 文件。";
+
+      verificationCode.value = "";
+
+    } else {
+
+      saveStatus.textContent =
+        result.message || "儲存失敗，請檢查驗證碼或網路。";
+
+    }
+
+    pendingRequestId = "";
+
+    saveButton.disabled = false;
+
+  } catch (error) {
+
+    checkingRequestId = "";
+
+    if (attempt < 12) {
+
+      setTimeout(function() {
+
+        checkSaveStatus(
+          requestId,
+          submittedContent,
+          attempt + 1
+        );
+
+      }, 800);
+
+      return;
+
+    }
+
+    saveStatus.textContent =
+      "無法確認儲存結果：" + error.message;
+
+    pendingRequestId = "";
+
+    saveButton.disabled = false;
+
+  }
+
+}
+
+
+// ========================================
+// 8. 啟動及定時同步
+// ========================================
+
+window.addEventListener("DOMContentLoaded", function() {
+
+  refreshFromServer();
+
+  setInterval(function() {
+
+    if (!document.hidden && !isDirty && !pendingRequestId) {
+
+      refreshFromServer();
+
+    }
+
+  }, REFRESH_INTERVAL);
+
+});
+
+</script>
+
+</body>
+</html>
