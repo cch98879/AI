@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>讓AI解決我的生活大小事_提示詞(Prompt)編寫器</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif;
+      background-color: #f4f6f9;
+      color: #222;
+      padding: 20px 24px;
+      line-height: 1.5;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 100%;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    header h1 {
+      font-size: 1.65rem;
+      color: #1a3a5f;
+      letter-spacing: 0.5px;
+    }
+
+    .quick-links {
+      margin-top: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .quick-link-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background-color: #ffffff;
+      color: #1a3a5f;
+      border: 1px solid #cbd5e1;
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: bold;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+      transition: background-color 0.2s, color 0.2s, border-color 0.2s, transform 0.1s;
+    }
+
+    .quick-link-btn:hover {
+      background-color: #1a3a5f;
+      color: #ffffff;
+      border-color: #1a3a5f;
+      transform: translateY(-1px);
+    }
+
+    .quick-link-btn.accent {
+      background-color: #0d9488;
+      color: #ffffff;
+      border-color: #0d9488;
+    }
+
+    .quick-link-btn.accent:hover {
+      background-color: #0f766e;
+      border-color: #0f766e;
+    }
+
+    .workspace {
+      display: flex;
+      align-items: stretch;
+      justify-content: space-between;
+      gap: 20px;
+      width: 100%;
+    }
+
+    .panel {
+      flex: 1 1 50%;
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 18px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .bottom-panel {
+      width: 100%;
+      margin-top: 20px;
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 18px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+    }
+
+    .panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      gap: 8px;
+      flex-wrap: wrap;
+      min-height: 36px;
+    }
+
+    .panel-title {
+      font-size: 1.15rem;
+      font-weight: bold;
+      color: #1a3a5f;
+    }
+
+    .sync-badge {
+      font-size: 0.8rem;
+      color: #1e7e34;
+      background: #e8f5e9;
+      padding: 3px 8px;
+      border-radius: 12px;
+    }
+
+    .prompt-textarea {
+      width: 100%;
+      height: calc(10 * 1.6em + 24px);
+      min-height: calc(10 * 1.6em + 24px);
+      max-height: calc(10 * 1.6em + 24px);
+      resize: none;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 12px;
+      font-size: 1rem;
+      font-family: inherit;
+      line-height: 1.6;
+      outline: none;
+      transition: border-color 0.2s;
+      overflow-y: auto;
+    }
+
+    .prompt-textarea:focus,
+    .urls-textarea:focus,
+    .code-input:focus {
+      border-color: #2563eb;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+
+    .image-section {
+      width: 100%;
+    }
+
+    .image-label {
+      font-size: 1.05rem;
+      font-weight: bold;
+      color: #1a3a5f;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .urls-textarea {
+      width: 100%;
+      height: 110px;
+      resize: vertical;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      line-height: 1.5;
+      outline: none;
+      margin-bottom: 12px;
+    }
+
+    .gallery-toolbar {
+      display: none;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .gallery-toolbar.active {
+      display: flex;
+    }
+
+    .gallery-count {
+      font-size: 0.9rem;
+      color: #475569;
+      font-weight: bold;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 12px;
+    }
+
+    .image-card {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .preview-thumb {
+      width: 100%;
+      height: 130px;
+      border-radius: 6px;
+      object-fit: cover;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+    }
+
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .card-index {
+      font-size: 0.82rem;
+      color: #64748b;
+      font-weight: bold;
+    }
+
+    .teacher-controls {
+      margin-top: 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .code-input {
+      width: 140px;
+      padding: 9px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    .checkbox-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.95rem;
+      font-weight: bold;
+      color: #334155;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .checkbox-label input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: #2563eb;
+      cursor: pointer;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 8px;
+      padding: 9px 18px;
+      font-size: 0.95rem;
+      font-weight: bold;
+      transition: background-color 0.2s, transform 0.1s;
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    .btn-submit {
+      background-color: #2563eb;
+      color: #fff;
+    }
+
+    .btn-submit:hover {
+      background-color: #1d4ed8;
+    }
+
+    .btn-submit:disabled {
+      background-color: #93c5fd;
+      cursor: not-allowed;
+    }
+
+    .btn-download {
+      background-color: #d97706;
+      color: #fff;
+      padding: 6px 10px;
+      font-size: 0.82rem;
+      white-space: nowrap;
+    }
+
+    .btn-download:hover {
+      background-color: #b45309;
+    }
+
+    .btn-download-all {
+      background-color: #475569;
+      color: #fff;
+      padding: 6px 12px;
+      font-size: 0.82rem;
+    }
+
+    .btn-download-all:hover {
+      background-color: #334155;
+    }
+
+    .btn-copy {
+      background-color: #0d9488;
+      color: #fff;
+      white-space: nowrap;
+      padding: 7px 14px;
+      font-size: 0.9rem;
+      box-shadow: 0 2px 8px rgba(13, 148, 136, 0.22);
+    }
+
+    .btn-copy:hover {
+      background-color: #0f766e;
+    }
+
+    .status-msg {
+      margin-top: 8px;
+      font-size: 0.9rem;
+      min-height: 1.4em;
+    }
+
+    .status-success {
+      color: #15803d;
+    }
+
+    .status-error {
+      color: #b91c1c;
+    }
+
+    @media (max-width: 860px) {
+      body {
+        padding: 16px 12px;
+      }
+
+      .workspace {
+        flex-direction: column;
+        align-items: stretch;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>讓AI解決我的生活大小事_提示詞(Prompt)編寫器</h1>
+      <nav class="quick-links" aria-label="常用工具捷徑">
+        <a class="quick-link-btn" href="https://www.google.com/" target="_blank" rel="noopener noreferrer">Google入口網站</a>
+        <a class="quick-link-btn" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">ChatGPT</a>
+        <a class="quick-link-btn" href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer">Gemini</a>
+        <a class="quick-link-btn" href="https://flow.google.com/" target="_blank" rel="noopener noreferrer">Flow</a>
+        <a class="quick-link-btn" href="https://suno.com/" target="_blank" rel="noopener noreferrer">SUNO</a>
+        <a class="quick-link-btn" href="https://www.capcut.com/" target="_blank" rel="noopener noreferrer">CapCut</a>
+        <a class="quick-link-btn" href="https://notebook.google.com/" target="_blank" rel="noopener noreferrer">NotebookLM</a>
+		<a class="quick-link-btn" href="https://creator.line.me/" target="_blank" rel="noopener noreferrer">LINE拍貼</a>
+		<a class="quick-link-btn" href="https://github.com/" target="_blank" rel="noopener noreferrer">GitHUB雲端網站空間</a>	
+        <a class="quick-link-btn accent" href="https://cch98879.github.io/AI/" target="_blank" rel="noopener noreferrer">李信賢老師的網站</a>
+      </nav>
+    </header>
+
+    <!-- 上半部：老師與學員左右滿版均分 -->
+    <div class="workspace">
+      <!-- 左側：老師提示詞編寫區 -->
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title">老師提示詞編寫區</div>
+          <span class="sync-badge" id="syncBadge">等待同步...</span>
+        </div>
+
+        <textarea
+          id="teacherPrompt"
+          class="prompt-textarea"
+          rows="10"
+          placeholder="老師請在此輸入提示詞內容..."
+        ></textarea>
+
+        <div class="teacher-controls">
+          <input
+            type="password"
+            id="verifyCode"
+            class="code-input"
+            placeholder="輸入驗證碼"
+            autocomplete="off"
+          />
+          <button type="button" class="btn-submit" id="submitBtn">送出</button>
+          <label class="checkbox-label" for="useTemplateCheckbox">
+            <input type="checkbox" id="useTemplateCheckbox" />
+            <span>套用五維度模板</span>
+          </label>
+        </div>
+        <div id="statusMsg" class="status-msg"></div>
+      </div>
+
+      <!-- 右側：學員提示詞編寫區 -->
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title">學員提示詞編寫區</div>
+          <button type="button" class="btn-copy" id="copyBtn">複製老師提示詞</button>
+        </div>
+
+        <textarea
+          id="studentPrompt"
+          class="prompt-textarea"
+          rows="10"
+          placeholder="學員請在此編寫自己的提示詞..."
+        ></textarea>
+      </div>
+    </div>
+
+    <!-- 下半部：參考圖片網址與預覽下載區塊 -->
+    <div class="bottom-panel">
+      <div class="image-section">
+        <div class="image-label">
+          <span>參考圖片網址（一行一張，供學員預覽與下載）</span>
+        </div>
+        <textarea
+          id="teacherImageUrls"
+          class="urls-textarea"
+          placeholder="https://example.com/img1.jpg
+https://example.com/img2.png"
+        ></textarea>
+
+        <div class="gallery-toolbar" id="galleryToolbar">
+          <span class="gallery-count" id="galleryCount">共 0 張圖片</span>
+          <button type="button" class="btn-download-all" id="downloadAllBtn">全部下載</button>
+        </div>
+        <div class="gallery-grid" id="imageGallery"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const GAS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbzbfcGuR59oQEllu7hB5g4VMkYHja3AJdL_oTGqpftP_4m7OZ7EElvvw0jp9rgN9Nqd/exec";
+
+    const FIVE_DIMENSION_TEMPLATE = [
+      "請依據以下我提供的資訊，生成",
+      "###",
+      "人：",
+      "事：",
+      "時：",
+      "地：",
+      "物：",
+      "###"
+    ].join("\n");
+
+    const teacherPrompt = document.getElementById("teacherPrompt");
+    const teacherImageUrls = document.getElementById("teacherImageUrls");
+    const galleryToolbar = document.getElementById("galleryToolbar");
+    const galleryCount = document.getElementById("galleryCount");
+    const imageGallery = document.getElementById("imageGallery");
+    const downloadAllBtn = document.getElementById("downloadAllBtn");
+
+    const studentPrompt = document.getElementById("studentPrompt");
+    const verifyCodeInput = document.getElementById("verifyCode");
+    const useTemplateCheckbox = document.getElementById("useTemplateCheckbox");
+    const submitBtn = document.getElementById("submitBtn");
+    const copyBtn = document.getElementById("copyBtn");
+    const statusMsg = document.getElementById("statusMsg");
+    const syncBadge = document.getElementById("syncBadge");
+
+    let isTeacherEditing = false;
+    let lastSyncedText = "";
+    let lastSyncedUrls = [];
+    let suppressSyncUntil = 0;
+
+    [teacherPrompt, teacherImageUrls].forEach(el => {
+      el.addEventListener("focus", () => { isTeacherEditing = true; });
+      el.addEventListener("blur", () => { isTeacherEditing = false; });
+    });
+
+    function parseUrls(rawText) {
+      return String(rawText || "")
+        .split(/\r?\n/)
+        .map(u => u.trim())
+        .filter(u => /^https?:\/\//i.test(u));
+    }
+
+    function arraysEqual(a, b) {
+      if (a.length !== b.length) return false;
+      return a.every((v, i) => v === b[i]);
+    }
+
+    function showStatus(text, type) {
+      statusMsg.textContent = text;
+      statusMsg.className = "status-msg " + (type === "error" ? "status-error" : "status-success");
+    }
+
+    async function triggerImageDownload(url, index, btnEl) {
+      if (!url) return;
+      const originalText = btnEl ? btnEl.textContent : "";
+      if (btnEl) {
+        btnEl.disabled = true;
+        btnEl.textContent = "下載中...";
+      }
+
+      try {
+        const response = await fetch(url, { mode: "cors" });
+        if (!response.ok) throw new Error("Network error");
+        const blob = await response.blob();
+        const blobUrl = URL.createObjectURL(blob);
+        const ext = (blob.type.split("/")[1] || "jpg").split("+")[0];
+        const rawName = url.split("/").pop().split("?")[0];
+        const filename = rawName && rawName.includes(".") ? rawName : `prompt-image-${index + 1}.${ext}`;
+
+        const a = document.createElement("a");
+        a.href = blobUrl;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(blobUrl);
+      } catch (err) {
+        window.open(url, "_blank", "noopener,noreferrer");
+      } finally {
+        if (btnEl) {
+          btnEl.disabled = false;
+          btnEl.textContent = originalText || "下載圖片";
+        }
+      }
+    }
+
+    function renderImageGallery(urls) {
+      imageGallery.innerHTML = "";
+      if (!urls || urls.length === 0) {
+        galleryToolbar.classList.remove("active");
+        return;
+      }
+
+      galleryToolbar.classList.add("active");
+      galleryCount.textContent = `共 ${urls.length} 張圖片`;
+
+      urls.forEach((url, idx) => {
+        const card = document.createElement("div");
+        card.className = "image-card";
+
+        const img = document.createElement("img");
+        img.className = "preview-thumb";
+        img.src = url;
+        img.alt = `參考圖片 ${idx + 1}`;
+        img.loading = "lazy";
+        img.onerror = () => {
+          img.alt = `圖片 ${idx + 1} 預覽受限`;
+        };
+
+        const footer = document.createElement("div");
+        footer.className = "card-footer";
+
+        const label = document.createElement("span");
+        label.className = "card-index";
+        label.textContent = `第 ${idx + 1} 張`;
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "btn-download";
+        btn.textContent = "下載圖片";
+        btn.addEventListener("click", () => triggerImageDownload(url, idx, btn));
+
+        footer.appendChild(label);
+        footer.appendChild(btn);
+        card.appendChild(img);
+        card.appendChild(footer);
+        imageGallery.appendChild(card);
+      });
+    }
+
+    downloadAllBtn.addEventListener("click", async () => {
+      const urls = lastSyncedUrls.length ? lastSyncedUrls : parseUrls(teacherImageUrls.value);
+      for (let i = 0; i < urls.length; i++) {
+        await triggerImageDownload(urls[i], i, null);
+        await new Promise(r => setTimeout(r, 250));
+      }
+    });
+
+    async function fetchLatestPrompt() {
+      if (!GAS_WEB_APP_URL || GAS_WEB_APP_URL.includes("請貼上")) {
+        syncBadge.textContent = "尚未設定 GAS 網址";
+        return;
+      }
+      if (Date.now() < suppressSyncUntil) return;
+
+      try {
+        const res = await fetch(GAS_WEB_APP_URL + "?t=" + Date.now());
+        const data = await res.json();
+
+        if (data.status === "success") {
+          const remoteText = data.content || "";
+          const remoteUrls = parseUrls((data.imageUrls || []).join("\n"));
+
+          if (!isTeacherEditing) {
+            if (remoteText !== lastSyncedText) {
+              teacherPrompt.value = remoteText;
+              lastSyncedText = remoteText;
+            }
+            if (!arraysEqual(remoteUrls, lastSyncedUrls)) {
+              teacherImageUrls.value = remoteUrls.join("\n");
+              lastSyncedUrls = remoteUrls;
+              renderImageGallery(remoteUrls);
+            }
+          }
+
+          const now = new Date();
+          syncBadge.textContent = `已同步 ${now.toTimeString().slice(0, 8)}`;
+        }
+      } catch (err) {
+        syncBadge.textContent = "同步連線中...";
+      }
+    }
+
+    submitBtn.addEventListener("click", async () => {
+      const code = verifyCodeInput.value.trim();
+      const imageUrls = parseUrls(teacherImageUrls.value);
+
+      if (code !== "98879") {
+        showStatus("驗證碼錯誤，請輸入正確的驗證碼後再送出。", "error");
+        verifyCodeInput.focus();
+        return;
+      }
+      if (!GAS_WEB_APP_URL || GAS_WEB_APP_URL.includes("請貼上")) {
+        showStatus("請先在程式碼中填入 Google Apps Script 部署網址。", "error");
+        return;
+      }
+
+      const content = useTemplateCheckbox.checked
+        ? FIVE_DIMENSION_TEMPLATE
+        : teacherPrompt.value;
+
+      if (useTemplateCheckbox.checked) {
+        teacherPrompt.value = content;
+      }
+
+      submitBtn.disabled = true;
+      suppressSyncUntil = Date.now() + 10000;
+      showStatus("正在寫入 Google 文件...", "success");
+
+      try {
+        const res = await fetch(GAS_WEB_APP_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            code: code,
+            content: content,
+            imageUrls: imageUrls
+          })
+        });
+        const result = await res.json();
+
+        if (result.status === "success") {
+          lastSyncedText = content;
+          lastSyncedUrls = imageUrls;
+          renderImageGallery(imageUrls);
+          showStatus(result.message || "已成功送出並更新至 Google 文件！", "success");
+          setTimeout(fetchLatestPrompt, 3000);
+        } else {
+          suppressSyncUntil = 0;
+          showStatus(result.message || "寫入失敗，請稍後再試。", "error");
+        }
+      } catch (err) {
+        suppressSyncUntil = 0;
+        showStatus("連線失敗，請檢查網路或 Apps Script 部署權限。", "error");
+      } finally {
+        submitBtn.disabled = false;
+      }
+    });
+
+    copyBtn.addEventListener("click", () => {
+      studentPrompt.value = teacherPrompt.value;
+      studentPrompt.focus();
+    });
+
+    fetchLatestPrompt();
+    setInterval(fetchLatestPrompt, 5000);
+  </script>
+</body>
+</html>
