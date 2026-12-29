@@ -241,7 +241,8 @@
       font-weight: bold;
     }
 
-    .teacher-controls {
+    .teacher-controls,
+    .student-controls {
       margin-top: 12px;
       display: flex;
       align-items: center;
@@ -340,6 +341,17 @@
       background-color: #0f766e;
     }
 
+    .btn-copy-student {
+      background-color: #1a3a5f;
+      color: #fff;
+      white-space: nowrap;
+      box-shadow: 0 2px 8px rgba(26, 58, 95, 0.2);
+    }
+
+    .btn-copy-student:hover {
+      background-color: #0f2744;
+    }
+
     .status-msg {
       margin-top: 8px;
       font-size: 0.9rem;
@@ -371,16 +383,16 @@
     <header>
       <h1>讓AI解決我的生活大小事_提示詞(Prompt)編寫器</h1>
       <nav class="quick-links" aria-label="常用工具捷徑">
-        <a class="quick-link-btn" href="https://www.google.com/" target="_blank" rel="noopener noreferrer">Google入口網站</a>
-        <a class="quick-link-btn" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">ChatGPT</a>
-        <a class="quick-link-btn" href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer">Gemini</a>
-        <a class="quick-link-btn" href="https://flow.google.com/" target="_blank" rel="noopener noreferrer">Flow</a>
-        <a class="quick-link-btn" href="https://suno.com/" target="_blank" rel="noopener noreferrer">SUNO</a>
-        <a class="quick-link-btn" href="https://www.capcut.com/" target="_blank" rel="noopener noreferrer">CapCut</a>
-        <a class="quick-link-btn" href="https://notebook.google.com/" target="_blank" rel="noopener noreferrer">NotebookLM</a>
-		<a class="quick-link-btn" href="https://creator.line.me/" target="_blank" rel="noopener noreferrer">LINE拍貼</a>
-		<a class="quick-link-btn" href="https://github.com/" target="_blank" rel="noopener noreferrer">GitHUB雲端網站空間</a>	
-        <a class="quick-link-btn accent" href="https://cch98879.github.io/AI/" target="_blank" rel="noopener noreferrer">李信賢老師的網站</a>
+        <a title="搜尋引擎" class="quick-link-btn" href="https://www.google.com/" target="_blank" rel="noopener noreferrer">Google入口網站</a>
+        <a title="生成式AI" class="quick-link-btn" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">ChatGPT</a>
+        <a title="生成式AI" class="quick-link-btn" href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer">Gemini</a>
+        <a title="生成影片" class="quick-link-btn" href="https://flow.google.com/" target="_blank" rel="noopener noreferrer">Flow</a>
+        <a title="生成音樂" class="quick-link-btn" href="https://suno.com/" target="_blank" rel="noopener noreferrer">SUNO</a>
+        <a title="生成字幕" class="quick-link-btn" href="https://www.capcut.com/" target="_blank" rel="noopener noreferrer">CapCut</a>
+        <a title="生成論文" class="quick-link-btn" href="https://notebook.google.com/" target="_blank" rel="noopener noreferrer">NotebookLM</a>
+        <a title="LINE貼圖" class="quick-link-btn" href="https://creator.line.me/" target="_blank" rel="noopener noreferrer">LINE拍貼</a>
+        <a title="作品雲端儲存區" class="quick-link-btn" href="https://github.com/" target="_blank" rel="noopener noreferrer">GitHUB雲端網站空間</a>
+        <a title="老師的網站" class="quick-link-btn accent" href="https://cch98879.github.io/AI/" target="_blank" rel="noopener noreferrer">李信賢老師的網站</a>
       </nav>
     </header>
 
@@ -401,6 +413,12 @@
         ></textarea>
 
         <div class="teacher-controls">
+          <button type="button" class="btn-submit" id="submitBtn">送出</button>
+          <label class="checkbox-label" for="useTemplateCheckbox">
+            <input type="checkbox" id="useTemplateCheckbox" />
+            <span>復原結構化提示詞</span>
+          </label>
+
           <input
             type="password"
             id="verifyCode"
@@ -408,11 +426,6 @@
             placeholder="輸入驗證碼"
             autocomplete="off"
           />
-          <button type="button" class="btn-submit" id="submitBtn">送出</button>
-          <label class="checkbox-label" for="useTemplateCheckbox">
-            <input type="checkbox" id="useTemplateCheckbox" />
-            <span>套用五維度模板</span>
-          </label>
         </div>
         <div id="statusMsg" class="status-msg"></div>
       </div>
@@ -430,6 +443,11 @@
           rows="10"
           placeholder="學員請在此編寫自己的提示詞..."
         ></textarea>
+
+        <div class="student-controls">
+          <button type="button" class="btn-copy-student" id="copyStudentBtn">複製學員提示詞</button>
+        </div>
+        <div id="studentStatusMsg" class="status-msg"></div>
       </div>
     </div>
 
@@ -437,13 +455,12 @@
     <div class="bottom-panel">
       <div class="image-section">
         <div class="image-label">
-          <span>參考圖片網址（一行一張，供學員預覽與下載）</span>
+          <span>圖片網址</span>
         </div>
         <textarea
           id="teacherImageUrls"
           class="urls-textarea"
-          placeholder="https://example.com/img1.jpg
-https://example.com/img2.png"
+          placeholder="一行一張圖"
         ></textarea>
 
         <div class="gallery-toolbar" id="galleryToolbar">
@@ -481,7 +498,9 @@ https://example.com/img2.png"
     const useTemplateCheckbox = document.getElementById("useTemplateCheckbox");
     const submitBtn = document.getElementById("submitBtn");
     const copyBtn = document.getElementById("copyBtn");
+    const copyStudentBtn = document.getElementById("copyStudentBtn");
     const statusMsg = document.getElementById("statusMsg");
+    const studentStatusMsg = document.getElementById("studentStatusMsg");
     const syncBadge = document.getElementById("syncBadge");
 
     let isTeacherEditing = false;
@@ -506,9 +525,28 @@ https://example.com/img2.png"
       return a.every((v, i) => v === b[i]);
     }
 
-    function showStatus(text, type) {
-      statusMsg.textContent = text;
-      statusMsg.className = "status-msg " + (type === "error" ? "status-error" : "status-success");
+    function showStatus(text, type, targetEl = statusMsg) {
+      targetEl.textContent = text;
+      targetEl.className = "status-msg " + (type === "error" ? "status-error" : "status-success");
+    }
+
+    async function copyTextToClipboard(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(text);
+        return true;
+      }
+
+      const tempArea = document.createElement("textarea");
+      tempArea.value = text;
+      tempArea.setAttribute("readonly", "");
+      tempArea.style.position = "fixed";
+      tempArea.style.left = "-9999px";
+      document.body.appendChild(tempArea);
+      tempArea.select();
+      const ok = document.execCommand("copy");
+      tempArea.remove();
+      if (!ok) throw new Error("Copy failed");
+      return true;
     }
 
     async function triggerImageDownload(url, index, btnEl) {
@@ -691,6 +729,27 @@ https://example.com/img2.png"
     copyBtn.addEventListener("click", () => {
       studentPrompt.value = teacherPrompt.value;
       studentPrompt.focus();
+      showStatus("已將老師提示詞複製到學員區。", "success", studentStatusMsg);
+    });
+
+    copyStudentBtn.addEventListener("click", async () => {
+      const text = studentPrompt.value;
+      if (!text.trim()) {
+        showStatus("學員提示詞編寫區目前沒有內容可複製。", "error", studentStatusMsg);
+        studentPrompt.focus();
+        return;
+      }
+
+      try {
+        await copyTextToClipboard(text);
+        copyStudentBtn.textContent = "已複製！";
+        showStatus("已複製學員提示詞到剪貼簿。", "success", studentStatusMsg);
+        setTimeout(() => {
+          copyStudentBtn.textContent = "複製學員提示詞";
+        }, 1500);
+      } catch (err) {
+        showStatus("複製失敗，請手動選取文字複製。", "error", studentStatusMsg);
+      }
     });
 
     fetchLatestPrompt();
