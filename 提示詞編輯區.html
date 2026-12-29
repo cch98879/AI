@@ -1,640 +1,595 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>讓AI解決我的生活大小事_提示詞(Prompt)編寫器</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-<title>讓AI解決我的生活大小事_提示詞編輯區</title>
+    body {
+      font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif;
+      background-color: #f4f6f9;
+      color: #222;
+      padding: 24px 16px;
+      line-height: 1.5;
+    }
 
-<style>
-* {
-  box-sizing: border-box;
-}
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
 
-body {
-  margin: 0;
-  padding: 20px;
-  font-family: "Microsoft JhengHei", sans-serif;
-  background: #f4f6f9;
-  color: #333;
-}
+    header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
 
-.container {
-  max-width: 1500px;
-  margin: auto;
-}
+    header h1 {
+      font-size: 1.65rem;
+      color: #1a3a5f;
+      letter-spacing: 0.5px;
+    }
 
-h1 {
-  text-align: center;
-  margin: 10px 0 25px;
-  color: #26364a;
-}
+    .workspace {
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 20px;
+    }
 
-.panels {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 20px;
-}
+    .panel {
+      flex: 1;
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 18px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
 
-.panel {
-  background: white;
-  border-radius: 12px;
-  padding: 20px;
-  box-shadow: 0 2px 10px rgba(0,0,0,0.08);
-  min-width: 0;
-}
+    .panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
 
-.panel h2 {
-  margin-top: 0;
-  font-size: 21px;
-}
+    .panel-title {
+      font-size: 1.15rem;
+      font-weight: bold;
+      color: #1a3a5f;
+    }
 
-.left-title {
-  color: #1769aa;
-}
+    .sync-badge {
+      font-size: 0.8rem;
+      color: #1e7e34;
+      background: #e8f5e9;
+      padding: 3px 8px;
+      border-radius: 12px;
+    }
 
-.right-title {
-  color: #26834a;
-}
+    textarea {
+      width: 100%;
+      height: 360px;
+      resize: vertical;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 12px;
+      font-size: 1rem;
+      font-family: inherit;
+      line-height: 1.6;
+      outline: none;
+      transition: border-color 0.2s;
+    }
 
-textarea {
-  width: 100%;
-  height: 65vh;
-  min-height: 400px;
-  padding: 15px;
-  font-size: 17px;
-  line-height: 1.7;
-  font-family: "Microsoft JhengHei", sans-serif;
-  border: 1px solid #ccc;
-  border-radius: 8px;
-  resize: vertical;
-  outline: none;
-}
+    textarea:focus,
+    .urls-textarea:focus,
+    .code-input:focus {
+      border-color: #2563eb;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
 
-textarea:focus {
-  border-color: #3985d6;
-}
+    .image-section {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px dashed #e2e8f0;
+    }
 
-.code-area {
-  display: flex;
-  gap: 10px;
-  margin-top: 15px;
-}
+    .image-label {
+      font-size: 0.92rem;
+      font-weight: bold;
+      color: #334155;
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
 
-input {
-  flex: 1;
-  min-width: 0;
-  padding: 12px;
-  font-size: 16px;
-  border: 1px solid #ccc;
-  border-radius: 6px;
-}
+    .urls-textarea {
+      width: 100%;
+      height: 105px;
+      resize: vertical;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 0.92rem;
+      font-family: inherit;
+      line-height: 1.5;
+      outline: none;
+      margin-bottom: 10px;
+    }
 
-button {
-  padding: 12px 25px;
-  font-size: 16px;
-  border: none;
-  border-radius: 6px;
-  cursor: pointer;
-  background: #1769aa;
-  color: white;
-}
+    .gallery-toolbar {
+      display: none;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
 
-button:hover {
-  background: #0d4f85;
-}
+    .gallery-toolbar.active {
+      display: flex;
+    }
 
-button:disabled {
-  background: #999;
-  cursor: not-allowed;
-}
+    .gallery-count {
+      font-size: 0.88rem;
+      color: #475569;
+      font-weight: bold;
+    }
 
-.status {
-  margin-top: 12px;
-  min-height: 25px;
-  font-size: 14px;
-}
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+    }
 
-.info {
-  margin-top: 10px;
-  font-size: 13px;
-  color: #777;
-}
+    .image-card {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
 
-@media (max-width: 800px) {
+    .preview-thumb {
+      width: 100%;
+      height: 115px;
+      border-radius: 6px;
+      object-fit: cover;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+    }
 
-  body {
-    padding: 10px;
-  }
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
 
-  .panels {
-    grid-template-columns: 1fr;
-  }
+    .card-index {
+      font-size: 0.82rem;
+      color: #64748b;
+      font-weight: bold;
+    }
 
-  textarea {
-    height: 400px;
-  }
+    .teacher-controls {
+      margin-top: 4px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
 
-  .code-area {
-    flex-direction: column;
-  }
+    .code-input {
+      width: 130px;
+      padding: 9px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      outline: none;
+    }
 
-  button {
-    width: 100%;
-  }
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 8px;
+      padding: 9px 18px;
+      font-size: 0.95rem;
+      font-weight: bold;
+      transition: background-color 0.2s, transform 0.1s;
+    }
 
-}
-</style>
+    button:active {
+      transform: scale(0.98);
+    }
+
+    .btn-submit {
+      background-color: #2563eb;
+      color: #fff;
+    }
+
+    .btn-submit:hover {
+      background-color: #1d4ed8;
+    }
+
+    .btn-submit:disabled {
+      background-color: #93c5fd;
+      cursor: not-allowed;
+    }
+
+    .btn-download {
+      background-color: #d97706;
+      color: #fff;
+      padding: 6px 10px;
+      font-size: 0.82rem;
+      white-space: nowrap;
+    }
+
+    .btn-download:hover {
+      background-color: #b45309;
+    }
+
+    .btn-download-all {
+      background-color: #475569;
+      color: #fff;
+      padding: 6px 12px;
+      font-size: 0.82rem;
+    }
+
+    .btn-download-all:hover {
+      background-color: #334155;
+    }
+
+    .middle-action {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding-top: 185px;
+    }
+
+    .btn-copy {
+      background-color: #0d9488;
+      color: #fff;
+      white-space: nowrap;
+      padding: 12px 16px;
+      box-shadow: 0 3px 10px rgba(13, 148, 136, 0.25);
+    }
+
+    .btn-copy:hover {
+      background-color: #0f766e;
+    }
+
+    .status-msg {
+      margin-top: 8px;
+      font-size: 0.9rem;
+      min-height: 1.4em;
+    }
+
+    .status-success {
+      color: #15803d;
+    }
+
+    .status-error {
+      color: #b91c1c;
+    }
+
+    @media (max-width: 860px) {
+      .workspace {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .middle-action {
+        padding-top: 0;
+        margin: 4px 0;
+      }
+
+      .btn-copy {
+        width: 100%;
+      }
+    }
+  </style>
 </head>
-
 <body>
+  <div class="container">
+    <header>
+      <h1>讓AI解決我的生活大小事_提示詞(Prompt)編寫器</h1>
+    </header>
 
-<div class="container">
+    <div class="workspace">
+      <!-- 左側：老師提示詞編寫區 -->
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title">老師提示詞編寫區</div>
+          <span class="sync-badge" id="syncBadge">等待同步...</span>
+        </div>
 
-  <h1>讓AI解決我的生活大小事_提示詞編輯區</h1>
+        <textarea id="teacherPrompt" placeholder="老師請在此輸入提示詞內容..."></textarea>
 
-  <div class="panels">
+        <!-- 多張圖片網址與下載區塊 -->
+        <div class="image-section">
+          <div class="image-label">
+            <span>參考圖片網址（一行一張，供學員預覽與下載）</span>
+          </div>
+          <textarea
+            id="teacherImageUrls"
+            class="urls-textarea"
+            placeholder="https://example.com/img1.jpg
+https://example.com/img2.png"
+          ></textarea>
 
-    <!-- 左側：李信賢 -->
-    <section class="panel">
+          <div class="gallery-toolbar" id="galleryToolbar">
+            <span class="gallery-count" id="galleryCount">共 0 張圖片</span>
+            <button type="button" class="btn-download-all" id="downloadAllBtn">全部下載</button>
+          </div>
+          <div class="gallery-grid" id="imageGallery"></div>
+        </div>
 
-      <h2 class="left-title">老師提供提示詞(Prompt)</h2>
-
-      <textarea
-        id="leftText"
-        placeholder="請輸入..."
-      ></textarea>
-
-      <div class="code-area">
-
-
-
-        <button
-          id="saveButton"
-          onclick="savePrompt()"
-        >
-          老師送出提示詞
-        </button>
-		
-		<input
-          id="verificationCode"
-          type="password"
-          placeholder="請老師輸入送出驗證碼"
-          autocomplete="off"
-        >
-		
-
+        <div class="teacher-controls">
+          <input
+            type="password"
+            id="verifyCode"
+            class="code-input"
+            placeholder="輸入驗證碼"
+            autocomplete="off"
+          />
+          <button type="button" class="btn-submit" id="submitBtn">送出</button>
+        </div>
+        <div id="statusMsg" class="status-msg"></div>
       </div>
 
-      <div id="saveStatus" class="status">
-        等待載入資料……
+      <!-- 中間：複製按鈕 -->
+      <div class="middle-action">
+        <button type="button" class="btn-copy" id="copyBtn">複製老師提示詞</button>
       </div>
 
+      <!-- 右側：學員提示詞編寫區 -->
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title">學員提示詞編寫區</div>
+        </div>
 
-    </section>
-
-
-    <!-- 右側：黃有朋 -->
-    <section class="panel">
-
-      <h2 class="right-title">學員修改提示詞(Prompt)</h2>
-
-      <textarea
-        id="rightText"
-        placeholder="可依據左側老師提供的提示詞做一點修改..."
-      ></textarea>
-
-    </section>
-
+        <textarea id="studentPrompt" placeholder="學員請在此編寫自己的提示詞..."></textarea>
+      </div>
+    </div>
   </div>
 
-</div>
+  <script>
+    const GAS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbzbfcGuR59oQEllu7hB5g4VMkYHja3AJdL_oTGqpftP_4m7OZ7EElvvw0jp9rgN9Nqd/exec";
 
+    const teacherPrompt = document.getElementById("teacherPrompt");
+    const teacherImageUrls = document.getElementById("teacherImageUrls");
+    const galleryToolbar = document.getElementById("galleryToolbar");
+    const galleryCount = document.getElementById("galleryCount");
+    const imageGallery = document.getElementById("imageGallery");
+    const downloadAllBtn = document.getElementById("downloadAllBtn");
 
-<!-- 隱藏表單及 iframe：用於跨網域儲存 -->
-<iframe
-  name="saveFrame"
-  id="saveFrame"
-  style="display:none"
-></iframe>
+    const studentPrompt = document.getElementById("studentPrompt");
+    const verifyCodeInput = document.getElementById("verifyCode");
+    const submitBtn = document.getElementById("submitBtn");
+    const copyBtn = document.getElementById("copyBtn");
+    const statusMsg = document.getElementById("statusMsg");
+    const syncBadge = document.getElementById("syncBadge");
 
-<form
-  id="saveForm"
-  method="POST"
-  target="saveFrame"
-  style="display:none"
->
-</form>
+    let isTeacherEditing = false;
+    let lastSyncedText = "";
+    let lastSyncedUrls = [];
+    let suppressSyncUntil = 0;
 
-
-<script>
-
-// ========================================
-// 1. Google Apps Script API 設定
-// ========================================
-
-// 將這裡替換成你部署後的 Apps Script 網址
-const API_URL = "https://script.google.com/macros/s/AKfycbxqqH5aZD5iUGhavdBYUnskVmLm-s132d5ZixVasqLv1Ycx6-N5EiMc3r6Ks0feMiN4/exec";
-
-// 自動同步間隔：5 秒
-const REFRESH_INTERVAL = 5000;
-
-
-// ========================================
-// 2. 網頁狀態
-// ========================================
-
-const leftText = document.getElementById("leftText");
-const rightText = document.getElementById("rightText");
-
-const verificationCode =
-  document.getElementById("verificationCode");
-
-const saveButton =
-  document.getElementById("saveButton");
-
-const saveStatus =
-  document.getElementById("saveStatus");
-
-let lastServerContent = "";
-let isDirty = false;
-
-let pendingRequestId = "";
-let checkingRequestId = "";
-
-
-// ========================================
-// 3. JSONP 讀取 API
-// ========================================
-
-function jsonpRequest(params) {
-
-  return new Promise((resolve, reject) => {
-
-    const callbackName =
-      "promptCallback_" +
-      Date.now() +
-      "_" +
-      Math.random().toString(36).substring(2);
-
-    const script = document.createElement("script");
-
-    const query = new URLSearchParams({
-      ...params,
-      callback: callbackName,
-      timestamp: Date.now()
+    [teacherPrompt, teacherImageUrls].forEach(el => {
+      el.addEventListener("focus", () => { isTeacherEditing = true; });
+      el.addEventListener("blur", () => { isTeacherEditing = false; });
     });
 
-    const timer = setTimeout(() => {
-
-      cleanup();
-
-      reject(new Error("連線逾時，請稍後再試。"));
-
-    }, 12000);
-
-    function cleanup() {
-
-      clearTimeout(timer);
-
-      delete window[callbackName];
-
-      script.remove();
-
+    function parseUrls(rawText) {
+      return String(rawText || "")
+        .split(/\r?\n/)
+        .map(u => u.trim())
+        .filter(u => /^https?:\/\//i.test(u));
     }
 
-    window[callbackName] = function(data) {
+    function arraysEqual(a, b) {
+      if (a.length !== b.length) return false;
+      return a.every((v, i) => v === b[i]);
+    }
 
-      cleanup();
+    function showStatus(text, type) {
+      statusMsg.textContent = text;
+      statusMsg.className = "status-msg " + (type === "error" ? "status-error" : "status-success");
+    }
 
-      resolve(data);
+    async function triggerImageDownload(url, index, btnEl) {
+      if (!url) return;
+      const originalText = btnEl ? btnEl.textContent : "";
+      if (btnEl) {
+        btnEl.disabled = true;
+        btnEl.textContent = "下載中...";
+      }
 
-    };
+      try {
+        const response = await fetch(url, { mode: "cors" });
+        if (!response.ok) throw new Error("Network error");
+        const blob = await response.blob();
+        const blobUrl = URL.createObjectURL(blob);
+        const ext = (blob.type.split("/")[1] || "jpg").split("+")[0];
+        const rawName = url.split("/").pop().split("?")[0];
+        const filename = rawName && rawName.includes(".") ? rawName : `prompt-image-${index + 1}.${ext}`;
 
-    script.onerror = function() {
+        const a = document.createElement("a");
+        a.href = blobUrl;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(blobUrl);
+      } catch (err) {
+        window.open(url, "_blank", "noopener,noreferrer");
+      } finally {
+        if (btnEl) {
+          btnEl.disabled = false;
+          btnEl.textContent = originalText || "下載圖片";
+        }
+      }
+    }
 
-      cleanup();
+    function renderImageGallery(urls) {
+      imageGallery.innerHTML = "";
+      if (!urls || urls.length === 0) {
+        galleryToolbar.classList.remove("active");
+        return;
+      }
 
-      reject(new Error("無法連接 Google Apps Script。"));
+      galleryToolbar.classList.add("active");
+      galleryCount.textContent = `共 ${urls.length} 張圖片`;
 
-    };
+      urls.forEach((url, idx) => {
+        const card = document.createElement("div");
+        card.className = "image-card";
 
-    script.src = API_URL + "?" + query.toString();
+        const img = document.createElement("img");
+        img.className = "preview-thumb";
+        img.src = url;
+        img.alt = `參考圖片 ${idx + 1}`;
+        img.loading = "lazy";
+        img.onerror = () => {
+          img.alt = `圖片 ${idx + 1} 預覽受限`;
+        };
 
-    document.body.appendChild(script);
+        const footer = document.createElement("div");
+        footer.className = "card-footer";
 
-  });
+        const label = document.createElement("span");
+        label.className = "card-index";
+        label.textContent = `第 ${idx + 1} 張`;
 
-}
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "btn-download";
+        btn.textContent = "下載圖片";
+        btn.addEventListener("click", () => triggerImageDownload(url, idx, btn));
 
+        footer.appendChild(label);
+        footer.appendChild(btn);
+        card.appendChild(img);
+        card.appendChild(footer);
+        imageGallery.appendChild(card);
+      });
+    }
 
-// ========================================
-// 4. 讀取 Google 文件
-// ========================================
-
-async function refreshFromServer() {
-
-  if (isDirty) return;
-
-  try {
-
-    const result = await jsonpRequest({
-      action: "read"
+    downloadAllBtn.addEventListener("click", async () => {
+      const urls = lastSyncedUrls.length ? lastSyncedUrls : parseUrls(teacherImageUrls.value);
+      for (let i = 0; i < urls.length; i++) {
+        await triggerImageDownload(urls[i], i, null);
+        await new Promise(r => setTimeout(r, 250));
+      }
     });
 
-    if (!result.success) {
+    async function fetchLatestPrompt() {
+      if (!GAS_WEB_APP_URL || GAS_WEB_APP_URL.includes("請貼上")) {
+        syncBadge.textContent = "尚未設定 GAS 網址";
+        return;
+      }
+      if (Date.now() < suppressSyncUntil) return;
 
-      saveStatus.textContent =
-        "讀取失敗：" + result.message;
+      try {
+        const res = await fetch(GAS_WEB_APP_URL + "?t=" + Date.now());
+        const data = await res.json();
 
-      return;
+        if (data.status === "success") {
+          const remoteText = data.content || "";
+          const remoteUrls = parseUrls((data.imageUrls || []).join("\n"));
 
+          if (!isTeacherEditing) {
+            if (remoteText !== lastSyncedText) {
+              teacherPrompt.value = remoteText;
+              lastSyncedText = remoteText;
+            }
+            if (!arraysEqual(remoteUrls, lastSyncedUrls)) {
+              teacherImageUrls.value = remoteUrls.join("\n");
+              lastSyncedUrls = remoteUrls;
+              renderImageGallery(remoteUrls);
+            }
+          }
+
+          const now = new Date();
+          syncBadge.textContent = `已同步 ${now.toTimeString().slice(0, 8)}`;
+        }
+      } catch (err) {
+        syncBadge.textContent = "同步連線中...";
+      }
     }
 
-    // 再次確認使用者是否已開始編輯
-    if (isDirty) return;
-
-    const content = result.content || "";
-
-    if (content !== lastServerContent) {
-
-      leftText.value = content;
-
-      lastServerContent = content;
-
-    }
-
-    saveStatus.textContent =
-      "已同步最新資料｜每 5 秒自動更新";
-
-  } catch (error) {
-
-    saveStatus.textContent =
-      "讀取資料失敗：" + error.message;
-
-  }
-
-}
-
-
-// ========================================
-// 5. 偵測左側文字修改
-// ========================================
-
-leftText.addEventListener("input", function() {
-
-  isDirty = leftText.value !== lastServerContent;
-
-  if (isDirty) {
-
-    saveStatus.textContent =
-      "內容尚未儲存，請輸入驗證碼後儲存。";
-
-  } else {
-
-    saveStatus.textContent =
-      "內容與雲端資料相同。";
-
-  }
-
-});
-
-
-// ========================================
-// 6. 儲存提示詞
-// ========================================
-
-function savePrompt() {
-
-  const content = leftText.value;
-
-  const code = verificationCode.value.trim();
-
-  if (API_URL.includes("請在這裡")) {
-
-    alert("請先設定 Google Apps Script API 網址！");
-
-    return;
-
-  }
-
-  if (!code) {
-
-    alert("請輸入送出驗證碼！");
-
-    verificationCode.focus();
-
-    return;
-
-  }
-
-  if (!isDirty) {
-
-    alert("目前沒有需要儲存的修改內容。");
-
-    return;
-
-  }
-
-  if (!confirm("確定更新左側提示詞嗎？")) {
-
-    return;
-
-  }
-
-  const requestId =
-    "r" + Date.now() +
-    "_" + Math.random().toString(36).substring(2, 10);
-
-  pendingRequestId = requestId;
-  checkingRequestId = "";
-
-  saveButton.disabled = true;
-
-  saveStatus.textContent = "正在儲存，請稍候……";
-
-  const form = document.getElementById("saveForm");
-
-  form.action = API_URL;
-
-  form.innerHTML = "";
-
-  const fields = {
-
-    action: "save",
-
-    requestId: requestId,
-
-    content: content,
-
-    verificationCode: code
-
-  };
-
-  Object.keys(fields).forEach(function(key) {
-
-    const input = document.createElement("input");
-
-    input.type = "hidden";
-
-    input.name = key;
-
-    input.value = fields[key];
-
-    form.appendChild(input);
-
-  });
-
-  // 透過隱藏 iframe 送出 POST
-  form.submit();
-
-  // 備援檢查，避免 iframe 載入事件未觸發
-  setTimeout(function() {
-
-    checkSaveStatus(requestId, content, 0);
-
-  }, 1500);
-
-}
-
-
-// ========================================
-// 7. 等待 Google Apps Script 儲存結果
-// ========================================
-
-document.getElementById("saveFrame").addEventListener(
-  "load",
-  function() {
-
-    if (!pendingRequestId) return;
-
-    const requestId = pendingRequestId;
-
-    checkSaveStatus(
-      requestId,
-      leftText.value,
-      0
-    );
-
-  }
-);
-
-
-async function checkSaveStatus(requestId, submittedContent, attempt) {
-
-  if (requestId !== pendingRequestId) return;
-
-  // 防止 iframe load 與備援檢查重複執行
-  if (checkingRequestId === requestId) return;
-
-  checkingRequestId = requestId;
-
-  try {
-
-    const result = await jsonpRequest({
-
-      action: "status",
-
-      requestId: requestId
-
+    submitBtn.addEventListener("click", async () => {
+      const code = verifyCodeInput.value.trim();
+      const content = teacherPrompt.value;
+      const imageUrls = parseUrls(teacherImageUrls.value);
+
+      if (code !== "98879") {
+        showStatus("驗證碼錯誤，請輸入正確的驗證碼後再送出。", "error");
+        verifyCodeInput.focus();
+        return;
+      }
+      if (!GAS_WEB_APP_URL || GAS_WEB_APP_URL.includes("請貼上")) {
+        showStatus("請先在程式碼中填入 Google Apps Script 部署網址。", "error");
+        return;
+      }
+
+      submitBtn.disabled = true;
+      suppressSyncUntil = Date.now() + 10000;
+      showStatus("正在寫入 Google 文件...", "success");
+
+      try {
+        const res = await fetch(GAS_WEB_APP_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            code: code,
+            content: content,
+            imageUrls: imageUrls
+          })
+        });
+        const result = await res.json();
+
+        if (result.status === "success") {
+          lastSyncedText = content;
+          lastSyncedUrls = imageUrls;
+          renderImageGallery(imageUrls);
+          showStatus(result.message || "已成功送出並更新至 Google 文件！", "success");
+          setTimeout(fetchLatestPrompt, 3000);
+        } else {
+          suppressSyncUntil = 0;
+          showStatus(result.message || "寫入失敗，請稍後再試。", "error");
+        }
+      } catch (err) {
+        suppressSyncUntil = 0;
+        showStatus("連線失敗，請檢查網路或 Apps Script 部署權限。", "error");
+      } finally {
+        submitBtn.disabled = false;
+      }
     });
 
-    checkingRequestId = "";
+    copyBtn.addEventListener("click", () => {
+      studentPrompt.value = teacherPrompt.value;
+      studentPrompt.focus();
+    });
 
-    if (requestId !== pendingRequestId) return;
-
-    if (result.pending && attempt < 12) {
-
-      setTimeout(function() {
-
-        checkSaveStatus(
-          requestId,
-          submittedContent,
-          attempt + 1
-        );
-
-      }, 800);
-
-      return;
-
-    }
-
-    if (result.success) {
-
-      lastServerContent = submittedContent;
-
-      // 如果儲存期間使用者又修改了文字，不覆蓋新內容
-      isDirty = leftText.value !== submittedContent;
-
-      saveStatus.textContent =
-        "儲存成功！已更新 Google 文件。";
-
-      verificationCode.value = "";
-
-    } else {
-
-      saveStatus.textContent =
-        result.message || "儲存失敗，請檢查驗證碼或網路。";
-
-    }
-
-    pendingRequestId = "";
-
-    saveButton.disabled = false;
-
-  } catch (error) {
-
-    checkingRequestId = "";
-
-    if (attempt < 12) {
-
-      setTimeout(function() {
-
-        checkSaveStatus(
-          requestId,
-          submittedContent,
-          attempt + 1
-        );
-
-      }, 800);
-
-      return;
-
-    }
-
-    saveStatus.textContent =
-      "無法確認儲存結果：" + error.message;
-
-    pendingRequestId = "";
-
-    saveButton.disabled = false;
-
-  }
-
-}
-
-
-// ========================================
-// 8. 啟動及定時同步
-// ========================================
-
-window.addEventListener("DOMContentLoaded", function() {
-
-  refreshFromServer();
-
-  setInterval(function() {
-
-    if (!document.hidden && !isDirty && !pendingRequestId) {
-
-      refreshFromServer();
-
-    }
-
-  }, REFRESH_INTERVAL);
-
-});
-
-</script>
-
+    fetchLatestPrompt();
+    setInterval(fetchLatestPrompt, 5000);
+  </script>
 </body>
 </html>
