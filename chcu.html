@@ -172,11 +172,11 @@
 
     .urls-textarea {
       width: 100%;
-      height: 110px;
+      height: 40px;
       resize: vertical;
       border: 1px solid #cbd5e1;
       border-radius: 8px;
-      padding: 10px 12px;
+      padding: 10px 10px;
       font-size: 0.95rem;
       font-family: inherit;
       line-height: 1.5;
@@ -458,17 +458,21 @@
         <div class="image-label">
           <span>圖片網址</span>
         </div>
-        <textarea
-          id="teacherImageUrls"
-          class="urls-textarea"
-          placeholder="一行一張圖"
-        ></textarea>
 
         <div class="gallery-toolbar" id="galleryToolbar">
           <span class="gallery-count" id="galleryCount">共 0 張圖片</span>
           <button type="button" class="btn-download-all" id="downloadAllBtn">全部下載</button>
         </div>
         <div class="gallery-grid" id="imageGallery"></div>
+		
+        <textarea
+          id="teacherImageUrls"
+          class="urls-textarea"
+          placeholder="一行一張圖"
+        ></textarea>
+		
+		
+		
       </div>
     </div>
   </div>
