@@ -1,764 +1,512 @@
+
 <!DOCTYPE html>
-<html lang="zh-Hant">
+<html lang="zh-TW">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>讓AI解決我的生活大小事_提示詞(Prompt)編寫器</title>
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>讓AI解決我的生活大小事_提示詞編寫器</title>
 
-    body {
-      font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif;
-      background-color: #f4f6f9;
-      color: #222;
-      padding: 20px 24px;
-      line-height: 1.5;
-    }
-
-    .container {
-      width: 100%;
-      max-width: 100%;
-      margin: 0 auto;
-    }
-
-    header {
-      text-align: center;
-      margin-bottom: 20px;
-    }
-
-    header h1 {
-      font-size: 1.65rem;
-      color: #1a3a5f;
-      letter-spacing: 0.5px;
-    }
-
-    .quick-links {
-      margin-top: 12px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 10px;
-    }
-
-    .quick-link-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 8px 14px;
-      border-radius: 999px;
-      background-color: #ffffff;
-      color: #1a3a5f;
-      border: 1px solid #cbd5e1;
-      text-decoration: none;
-      font-size: 0.92rem;
-      font-weight: bold;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
-      transition: background-color 0.2s, color 0.2s, border-color 0.2s, transform 0.1s;
-    }
-
-    .quick-link-btn:hover {
-      background-color: #1a3a5f;
-      color: #ffffff;
-      border-color: #1a3a5f;
-      transform: translateY(-1px);
-    }
-
-    .quick-link-btn.accent {
-      background-color: #0d9488;
-      color: #ffffff;
-      border-color: #0d9488;
-    }
-
-    .quick-link-btn.accent:hover {
-      background-color: #0f766e;
-      border-color: #0f766e;
-    }
-
-    .workspace {
-      display: flex;
-      align-items: stretch;
-      justify-content: space-between;
-      gap: 20px;
-      width: 100%;
-    }
-
-    .panel {
-      flex: 1 1 50%;
-      background: #ffffff;
-      border-radius: 12px;
-      padding: 18px;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
-      display: flex;
-      flex-direction: column;
-      min-width: 0;
-    }
-
-    .bottom-panel {
-      width: 100%;
-      margin-top: 20px;
-      background: #ffffff;
-      border-radius: 12px;
-      padding: 18px;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
-    }
-
-    .panel-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 10px;
-      gap: 8px;
-      flex-wrap: wrap;
-      min-height: 36px;
-    }
-
-    .panel-title {
-      font-size: 1.15rem;
-      font-weight: bold;
-      color: #1a3a5f;
-    }
-
-    .sync-badge {
-      font-size: 0.8rem;
-      color: #1e7e34;
-      background: #e8f5e9;
-      padding: 3px 8px;
-      border-radius: 12px;
-    }
-
-    .prompt-textarea {
-      width: 100%;
-      height: calc(10 * 1.6em + 24px);
-      min-height: calc(10 * 1.6em + 24px);
-      max-height: calc(10 * 1.6em + 24px);
-      resize: none;
-      border: 1px solid #cbd5e1;
-      border-radius: 8px;
-      padding: 12px;
-      font-size: 1rem;
-      font-family: inherit;
-      line-height: 1.6;
-      outline: none;
-      transition: border-color 0.2s;
-      overflow-y: auto;
-    }
-
-    .prompt-textarea:focus,
-    .urls-textarea:focus,
-    .code-input:focus {
-      border-color: #2563eb;
-      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
-    }
-
-    .image-section {
-      width: 100%;
-    }
-
-    .image-label {
-      font-size: 1.05rem;
-      font-weight: bold;
-      color: #1a3a5f;
-      margin-bottom: 10px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .urls-textarea {
-      width: 100%;
-      height: 40px;
-      resize: vertical;
-      border: 1px solid #cbd5e1;
-      border-radius: 8px;
-      padding: 10px 10px;
-      font-size: 0.95rem;
-      font-family: inherit;
-      line-height: 1.5;
-      outline: none;
-      margin-bottom: 12px;
-    }
-
-    .gallery-toolbar {
-      display: none;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 10px;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .gallery-toolbar.active {
-      display: flex;
-    }
-
-    .gallery-count {
-      font-size: 0.9rem;
-      color: #475569;
-      font-weight: bold;
-    }
-
-    .gallery-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-      gap: 12px;
-    }
-
-    .image-card {
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      border-radius: 8px;
-      padding: 8px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .preview-thumb {
-      width: 100%;
-      height: 130px;
-      border-radius: 6px;
-      object-fit: cover;
-      border: 1px solid #cbd5e1;
-      background: #fff;
-    }
-
-    .card-footer {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .card-index {
-      font-size: 0.82rem;
-      color: #64748b;
-      font-weight: bold;
-    }
-
-    .teacher-controls,
-    .student-controls {
-      margin-top: 12px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .code-input {
-      width: 140px;
-      padding: 9px 12px;
-      border: 1px solid #cbd5e1;
-      border-radius: 8px;
-      font-size: 0.95rem;
-      outline: none;
-    }
-
-    .checkbox-label {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 0.95rem;
-      font-weight: bold;
-      color: #334155;
-      cursor: pointer;
-      user-select: none;
-    }
-
-    .checkbox-label input[type="checkbox"] {
-      width: 18px;
-      height: 18px;
-      accent-color: #2563eb;
-      cursor: pointer;
-    }
-
-    button {
-      cursor: pointer;
-      border: none;
-      border-radius: 8px;
-      padding: 9px 18px;
-      font-size: 0.95rem;
-      font-weight: bold;
-      transition: background-color 0.2s, transform 0.1s;
-    }
-
-    button:active {
-      transform: scale(0.98);
-    }
-
-    .btn-submit {
-      background-color: #2563eb;
-      color: #fff;
-    }
-
-    .btn-submit:hover {
-      background-color: #1d4ed8;
-    }
-
-    .btn-submit:disabled {
-      background-color: #93c5fd;
-      cursor: not-allowed;
-    }
-
-    .btn-download {
-      background-color: #d97706;
-      color: #fff;
-      padding: 6px 10px;
-      font-size: 0.82rem;
-      white-space: nowrap;
-    }
-
-    .btn-download:hover {
-      background-color: #b45309;
-    }
-
-    .btn-download-all {
-      background-color: #475569;
-      color: #fff;
-      padding: 6px 12px;
-      font-size: 0.82rem;
-    }
-
-    .btn-download-all:hover {
-      background-color: #334155;
-    }
-
-    .btn-copy {
-      background-color: #0d9488;
-      color: #fff;
-      white-space: nowrap;
-      padding: 7px 14px;
-      font-size: 0.9rem;
-      box-shadow: 0 2px 8px rgba(13, 148, 136, 0.22);
-    }
-
-    .btn-copy:hover {
-      background-color: #0f766e;
-    }
-
-    .btn-copy-student {
-      background-color: #1a3a5f;
-      color: #fff;
-      white-space: nowrap;
-      box-shadow: 0 2px 8px rgba(26, 58, 95, 0.2);
-    }
-
-    .btn-copy-student:hover {
-      background-color: #0f2744;
-    }
-
-    .status-msg {
-      margin-top: 8px;
-      font-size: 0.9rem;
-      min-height: 1.4em;
-    }
-
-    .status-success {
-      color: #15803d;
-    }
-
-    .status-error {
-      color: #b91c1c;
-    }
-
-    @media (max-width: 860px) {
-      body {
-        padding: 16px 12px;
-      }
-
-      .workspace {
-        flex-direction: column;
-        align-items: stretch;
-      }
-    }
-  </style>
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:"Microsoft JhengHei",sans-serif;
+  background:#f1f5fa;color:#26364a
+}
+header{
+  background:linear-gradient(120deg,#17365d,#3679a5);
+  color:white;text-align:center;padding:24px 12px
+}
+h1{font-size:27px;margin:0 0 18px}
+nav{display:flex;flex-wrap:wrap;justify-content:center;gap:9px}
+nav a{
+  background:white;color:#17436a;text-decoration:none;
+  padding:9px 14px;border-radius:20px;font-weight:bold;
+  font-size:14px
+}
+nav a:hover{background:#ffe4a8}
+main{max-width:1400px;margin:24px auto;padding:0 15px}
+.panels{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.panel{
+  background:white;padding:18px;border-radius:13px;
+  box-shadow:0 3px 12px #0001
+}
+h2{font-size:20px;color:#24547b;margin-top:0}
+textarea{
+  width:100%;height:230px;resize:vertical;
+  padding:12px;border:1px solid #bbcbd9;
+  border-radius:8px;font:16px/1.6 "Microsoft JhengHei",sans-serif
+}
+button{
+  background:#2869a5;color:white;border:0;
+  padding:10px 17px;border-radius:7px;
+  font-size:15px;cursor:pointer
+}
+button:hover{background:#174b7c}
+button:disabled{opacity:.5;cursor:wait}
+.secondary{background:#647c95}
+.gold{background:#b77c28}
+input[type=text]{
+  padding:9px;border:1px solid #bbcbd9;
+  border-radius:7px;width:110px
+}
+.actions{
+  display:flex;align-items:center;
+  flex-wrap:wrap;gap:9px;margin-top:12px
+}
+.status{font-size:13px;color:#65758a;margin-top:10px}
+.image-panel{
+  margin-top:20px;background:white;padding:18px;
+  border-radius:13px
+}
+#imageUrls{height:105px}
+.preview{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(180px,1fr));
+  gap:12px;margin-top:15px
+}
+.image-card{
+  padding:10px;border:1px solid #ddd;border-radius:9px
+}
+.image-card img{
+  width:100%;height:160px;object-fit:contain;
+  background:#eee
+}
+.image-card p{font-size:11px;overflow-wrap:anywhere}
+.image-card button{width:100%;font-size:13px}
+@media(max-width:760px){
+  .panels{grid-template-columns:1fr}
+  h1{font-size:21px}
+}
+</style>
 </head>
+
 <body>
-  <div class="container">
-    <header>
-      <h1>讓AI解決我的生活大小事_提示詞(Prompt)編寫器</h1>
-      <nav class="quick-links" aria-label="常用工具捷徑">
-        <a title="搜尋引擎" class="quick-link-btn" href="https://www.google.com/" target="_blank" rel="noopener noreferrer">Google入口網站</a>
-        <a title="生成式AI" class="quick-link-btn" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">ChatGPT</a>
-        <a title="生成式AI" class="quick-link-btn" href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer">Gemini</a>
-        <a title="生成影片" class="quick-link-btn" href="https://flow.google.com/" target="_blank" rel="noopener noreferrer">Flow</a>
-        <a title="生成音樂" class="quick-link-btn" href="https://suno.com/" target="_blank" rel="noopener noreferrer">SUNO</a>
-        <a title="生成字幕" class="quick-link-btn" href="https://www.capcut.com/" target="_blank" rel="noopener noreferrer">CapCut</a>
-        <a title="生成論文" class="quick-link-btn" href="https://notebook.google.com/" target="_blank" rel="noopener noreferrer">NotebookLM</a>
-        <a title="LINE貼圖" class="quick-link-btn" href="https://creator.line.me/" target="_blank" rel="noopener noreferrer">LINE拍貼</a>
-        <a title="作品雲端儲存區" class="quick-link-btn" href="https://github.com/" target="_blank" rel="noopener noreferrer">GitHUB雲端網站空間</a>
-        <a title="老師的網站" class="quick-link-btn accent" href="https://cch98879.github.io/AI/" target="_blank" rel="noopener noreferrer">李信賢老師的網站</a>
-      </nav>
-    </header>
 
-    <!-- 上半部：老師與學員左右滿版均分 -->
-    <div class="workspace">
-      <!-- 左側：老師提示詞編寫區 -->
-      <div class="panel">
-        <div class="panel-header">
-          <div class="panel-title">老師提示詞編寫區</div>
-          <span class="sync-badge" id="syncBadge">等待同步...</span>
-        </div>
+<header>
+<h1>讓AI解決我的生活大小事_提示詞(Prompt)編寫器</h1>
 
-        <textarea
-          id="teacherPrompt"
-          class="prompt-textarea"
-          rows="10"
-          placeholder="老師請在此輸入提示詞內容..."
-        ></textarea>
+<nav>
+<a href="https://www.google.com/" target="_blank">Google入口網站</a>
+<a href="https://chatgpt.com/" target="_blank">ChatGPT</a>
+<a href="https://gemini.google.com/" target="_blank">Gemini</a>
+<a href="https://flow.google.com/" target="_blank">Flow</a>
+<a href="https://suno.com/" target="_blank">SUNO</a>
+<a href="https://www.capcut.com/" target="_blank">CapCut</a>
+<a href="https://notebook.google.com/" target="_blank">NotebookLM</a>
+<a href="https://cch98879.github.io/AI/" target="_blank">李信賢老師的網站</a>
+</nav>
+</header>
 
-        <div class="teacher-controls">
-          <button type="button" class="btn-submit" id="submitBtn">送出</button>
-          <label class="checkbox-label" for="useTemplateCheckbox">
-            <input type="checkbox" id="useTemplateCheckbox" />
-            <span>復原結構化提示詞</span>
-          </label>
+<main>
 
-          <input
-            type="password"
-            id="verifyCode"
-            class="code-input"
-            placeholder="輸入驗證碼"
-            autocomplete="off"
-          />
-        </div>
-        <div id="statusMsg" class="status-msg"></div>
-      </div>
+<div class="panels">
 
-      <!-- 右側：學員提示詞編寫區 -->
-      <div class="panel">
-        <div class="panel-header">
-	 <button type="button" class="btn-submit" id="copyBtn">》將老師的提示詞複製到下方表格內</button>	
-          <div class="panel-title">學員提示詞編寫區</div>
-         
-        </div>
+<!-- 老師區 -->
+<section class="panel">
+<h2>老師提示詞編寫區</h2>
 
-        <textarea
-          id="studentPrompt"
-          class="prompt-textarea"
-          rows="10"
-          placeholder="學員請在此編寫自己的提示詞..."
-        ></textarea>
+<textarea id="teacherText"
+placeholder="老師請在此輸入提示詞..."></textarea>
 
-        <div class="student-controls">
-          <button type="button" class="btn-submit" id="copyStudentBtn">將我編寫好的提示詞複製起來</button>
-        </div>
-        <div id="studentStatusMsg" class="status-msg"></div>
-      </div>
-    </div>
+<div class="actions">
+<button id="sendBtn" class="secondary">送出</button>
 
-    <!-- 下半部：參考圖片網址與預覽下載區塊 -->
-    <div class="bottom-panel">
-      <div class="image-section">
-        <div class="image-label">
-          <span>圖片網址</span>
-        </div>
+<label>驗證碼</label>
+<input type="text" id="verifyCode">
 
-        <div class="gallery-toolbar" id="galleryToolbar">
-          <span class="gallery-count" id="galleryCount">共 0 張圖片</span>
-          <button type="button" class="btn-download-all" id="downloadAllBtn">全部下載</button>
-        </div>
-        <div class="gallery-grid" id="imageGallery"></div>
-		
-        <textarea
-          id="teacherImageUrls"
-          class="urls-textarea"
-          placeholder="一行一張圖"
-        ></textarea>
-		
-		
-		
-      </div>
-    </div>
-  </div>
+<label>
+<input type="checkbox" id="templateCheck">
+自動套用人事時地物
+</label>
+</div>
 
-  <script>
-    const GAS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbzbfcGuR59oQEllu7hB5g4VMkYHja3AJdL_oTGqpftP_4m7OZ7EElvvw0jp9rgN9Nqd/exec";
+<div class="status" id="teacherStatus">
+等待老師輸入內容
+</div>
+</section>
 
-    const FIVE_DIMENSION_TEMPLATE = [
-      "請依據以下我提供的資訊，生成",
-      "###",
-      "人：",
-      "事：",
-      "時：",
-      "地：",
-      "物：",
-      "###"
-    ].join("\n");
+<!-- 學員區 -->
+<section class="panel">
+<h2>學員提示詞編寫區</h2>
 
-    const teacherPrompt = document.getElementById("teacherPrompt");
-    const teacherImageUrls = document.getElementById("teacherImageUrls");
-    const galleryToolbar = document.getElementById("galleryToolbar");
-    const galleryCount = document.getElementById("galleryCount");
-    const imageGallery = document.getElementById("imageGallery");
-    const downloadAllBtn = document.getElementById("downloadAllBtn");
+<textarea id="studentText"
+placeholder="學員請在此編寫自己的提示詞..."></textarea>
 
-    const studentPrompt = document.getElementById("studentPrompt");
-    const verifyCodeInput = document.getElementById("verifyCode");
-    const useTemplateCheckbox = document.getElementById("useTemplateCheckbox");
-    const submitBtn = document.getElementById("submitBtn");
-    const copyBtn = document.getElementById("copyBtn");
-    const copyStudentBtn = document.getElementById("copyStudentBtn");
-    const statusMsg = document.getElementById("statusMsg");
-    const studentStatusMsg = document.getElementById("studentStatusMsg");
-    const syncBadge = document.getElementById("syncBadge");
 
-    let isTeacherEditing = false;
-    let lastSyncedText = "";
-    let lastSyncedUrls = [];
-    let suppressSyncUntil = 0;
+<div class="actions">
 
-    [teacherPrompt, teacherImageUrls].forEach(el => {
-      el.addEventListener("focus", () => { isTeacherEditing = true; });
-      el.addEventListener("blur", () => { isTeacherEditing = false; });
-    });
+<button class="secondary" id="copyTeacher">
+》複製老師提示詞
+</button>
 
-    function parseUrls(rawText) {
-      return String(rawText || "")
-        .split(/\r?\n/)
-        .map(u => u.trim())
-        .filter(u => /^https?:\/\//i.test(u));
-    }
+<button id="copyStudent">複製學員提示詞</button>
+</div>
 
-    function arraysEqual(a, b) {
-      if (a.length !== b.length) return false;
-      return a.every((v, i) => v === b[i]);
-    }
+<div class="status" id="studentStatus">
+學員內容不會被老師同步資料覆蓋。
+</div>
+</section>
 
-    function showStatus(text, type, targetEl = statusMsg) {
-      targetEl.textContent = text;
-      targetEl.className = "status-msg " + (type === "error" ? "status-error" : "status-success");
-    }
+</div>
 
-    async function copyTextToClipboard(text) {
-      if (navigator.clipboard && window.isSecureContext) {
-        await navigator.clipboard.writeText(text);
-        return true;
-      }
+<!-- 圖片網址 -->
+<section class="image-panel">
+<h2>老師提供圖片檔</h2>
 
-      const tempArea = document.createElement("textarea");
-      tempArea.value = text;
-      tempArea.setAttribute("readonly", "");
-      tempArea.style.position = "fixed";
-      tempArea.style.left = "-9999px";
-      document.body.appendChild(tempArea);
-      tempArea.select();
-      const ok = document.execCommand("copy");
-      tempArea.remove();
-      if (!ok) throw new Error("Copy failed");
-      return true;
-    }
+<div class="preview" id="preview"></div>
 
-    async function triggerImageDownload(url, index, btnEl) {
-      if (!url) return;
-      const originalText = btnEl ? btnEl.textContent : "";
-      if (btnEl) {
-        btnEl.disabled = true;
-        btnEl.textContent = "下載中...";
-      }
+<textarea id="imageUrls"
+placeholder="每行輸入一筆圖片網址"></textarea>
 
-      try {
-        const response = await fetch(url, { mode: "cors" });
-        if (!response.ok) throw new Error("Network error");
-        const blob = await response.blob();
-        const blobUrl = URL.createObjectURL(blob);
-        const ext = (blob.type.split("/")[1] || "jpg").split("+")[0];
-        const rawName = url.split("/").pop().split("?")[0];
-        const filename = rawName && rawName.includes(".") ? rawName : `prompt-image-${index + 1}.${ext}`;
 
-        const a = document.createElement("a");
-        a.href = blobUrl;
-        a.download = filename;
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-        URL.revokeObjectURL(blobUrl);
-      } catch (err) {
-        window.open(url, "_blank", "noopener,noreferrer");
-      } finally {
-        if (btnEl) {
-          btnEl.disabled = false;
-          btnEl.textContent = originalText || "下載圖片";
-        }
-      }
-    }
+</section>
 
-    function renderImageGallery(urls) {
-      imageGallery.innerHTML = "";
-      if (!urls || urls.length === 0) {
-        galleryToolbar.classList.remove("active");
-        return;
-      }
+</main>
 
-      galleryToolbar.classList.add("active");
-      galleryCount.textContent = `共 ${urls.length} 張圖片`;
+<script>
 
-      urls.forEach((url, idx) => {
-        const card = document.createElement("div");
-        card.className = "image-card";
+// ===================================
+// 1. Google Apps Script 網址
+// ===================================
 
-        const img = document.createElement("img");
-        img.className = "preview-thumb";
-        img.src = url;
-        img.alt = `參考圖片 ${idx + 1}`;
-        img.loading = "lazy";
-        img.onerror = () => {
-          img.alt = `圖片 ${idx + 1} 預覽受限`;
-        };
+const GAS_URL =
+"https://script.google.com/macros/s/AKfycbzKZXrQTfbibXazVAdibL0Mu-3jZRvwleX77l4p-2M0cBUYfIZ_5FMhWMSVXJhF7X0W/exec";
 
-        const footer = document.createElement("div");
-        footer.className = "card-footer";
+const INTERVAL = 3000;
 
-        const label = document.createElement("span");
-        label.className = "card-index";
-        label.textContent = `第 ${idx + 1} 張`;
+const teacher = document.getElementById("teacherText");
+const student = document.getElementById("studentText");
+const images = document.getElementById("imageUrls");
 
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "btn-download";
-        btn.textContent = "下載圖片";
-        btn.addEventListener("click", () => triggerImageDownload(url, idx, btn));
+let lastUpdate = "";
+let callbackCount = 0;
 
-        footer.appendChild(label);
-        footer.appendChild(btn);
-        card.appendChild(img);
-        card.appendChild(footer);
-        imageGallery.appendChild(card);
-      });
-    }
 
-    downloadAllBtn.addEventListener("click", async () => {
-      const urls = lastSyncedUrls.length ? lastSyncedUrls : parseUrls(teacherImageUrls.value);
-      for (let i = 0; i < urls.length; i++) {
-        await triggerImageDownload(urls[i], i, null);
-        await new Promise(r => setTimeout(r, 250));
-      }
-    });
+// ===================================
+// 2. JSONP 讀取 Google 文件
+// ===================================
 
-    async function fetchLatestPrompt() {
-      if (!GAS_WEB_APP_URL || GAS_WEB_APP_URL.includes("請貼上")) {
-        syncBadge.textContent = "尚未設定 GAS 網址";
-        return;
-      }
-      if (Date.now() < suppressSyncUntil) return;
+function readGoogleDoc(){
 
-      try {
-        const res = await fetch(GAS_WEB_APP_URL + "?t=" + Date.now());
-        const data = await res.json();
+ return new Promise((resolve,reject)=>{
 
-        if (data.status === "success") {
-          const remoteText = data.content || "";
-          const remoteUrls = parseUrls((data.imageUrls || []).join("\n"));
+  if(!GAS_URL.startsWith("https://script.google.com/")){
+   reject(new Error("尚未設定Apps Script網址"));
+   return;
+  }
 
-          if (!isTeacherEditing) {
-            if (remoteText !== lastSyncedText) {
-              teacherPrompt.value = remoteText;
-              lastSyncedText = remoteText;
-            }
-            if (!arraysEqual(remoteUrls, lastSyncedUrls)) {
-              teacherImageUrls.value = remoteUrls.join("\n");
-              lastSyncedUrls = remoteUrls;
-              renderImageGallery(remoteUrls);
-            }
-          }
+  const callback = "gasCallback" + (++callbackCount);
 
-          const now = new Date();
-          syncBadge.textContent = `已同步 ${now.toTimeString().slice(0, 8)}`;
-        }
-      } catch (err) {
-        syncBadge.textContent = "同步連線中...";
-      }
-    }
+  const script = document.createElement("script");
 
-    submitBtn.addEventListener("click", async () => {
-      const code = verifyCodeInput.value.trim();
-      const imageUrls = parseUrls(teacherImageUrls.value);
+  const timer = setTimeout(()=>{
+   cleanup();
+   reject(new Error("連線逾時"));
+  },15000);
 
-      if (code !== "98879") {
-        showStatus("驗證碼錯誤，請輸入李信賢後再送出。", "error");
-        verifyCodeInput.focus();
-        return;
-      }
-      if (!GAS_WEB_APP_URL || GAS_WEB_APP_URL.includes("請貼上")) {
-        showStatus("請先在程式碼中填入 Google Apps Script 部署網址。", "error");
-        return;
-      }
+  function cleanup(){
+   clearTimeout(timer);
+   delete window[callback];
+   script.remove();
+  }
 
-      const content = useTemplateCheckbox.checked
-        ? FIVE_DIMENSION_TEMPLATE
-        : teacherPrompt.value;
+  window[callback] = data=>{
+   cleanup();
+   resolve(data);
+  };
 
-      if (useTemplateCheckbox.checked) {
-        teacherPrompt.value = content;
-      }
+  const url = GAS_URL +
+   "?action=read&callback=" + callback +
+   "&t=" + Date.now();
 
-      submitBtn.disabled = true;
-      suppressSyncUntil = Date.now() + 10000;
-      showStatus("正在寫入 Google 文件...", "success");
+  script.src = url;
 
-      try {
-        const res = await fetch(GAS_WEB_APP_URL, {
-          method: "POST",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify({
-            code: code,
-            content: content,
-            imageUrls: imageUrls
-          })
-        });
-        const result = await res.json();
+  script.onerror = ()=>{
+   cleanup();
+   reject(new Error("Google文件讀取失敗"));
+  };
 
-        if (result.status === "success") {
-          lastSyncedText = content;
-          lastSyncedUrls = imageUrls;
-          renderImageGallery(imageUrls);
-          showStatus(result.message || "已成功送出並更新至 Google 文件！", "success");
-          setTimeout(fetchLatestPrompt, 3000);
-        } else {
-          suppressSyncUntil = 0;
-          showStatus(result.message || "寫入失敗，請稍後再試。", "error");
-        }
-      } catch (err) {
-        suppressSyncUntil = 0;
-        showStatus("連線失敗，請檢查網路或 Apps Script 部署權限。", "error");
-      } finally {
-        submitBtn.disabled = false;
-      }
-    });
+  document.head.appendChild(script);
 
-    copyBtn.addEventListener("click", () => {
-      studentPrompt.value = teacherPrompt.value;
-      studentPrompt.focus();
-      showStatus("已將老師提示詞複製到上方表格內。", "success", studentStatusMsg);
-    });
+ });
 
-    copyStudentBtn.addEventListener("click", async () => {
-      const text = studentPrompt.value;
-      if (!text.trim()) {
-        showStatus("學員提示詞編寫區目前沒有內容可複製。", "error", studentStatusMsg);
-        studentPrompt.focus();
-        return;
-      }
+}
 
-      try {
-        await copyTextToClipboard(text);
-        copyStudentBtn.textContent = "已複製！";
-        showStatus("已複製上方表格提示詞。", "success", studentStatusMsg);
-        setTimeout(() => {
-          copyStudentBtn.textContent = "複製提示詞";
-        }, 1500);
-      } catch (err) {
-        showStatus("複製失敗，請手動選取文字複製。", "error", studentStatusMsg);
-      }
-    });
 
-    fetchLatestPrompt();
-    setInterval(fetchLatestPrompt, 5000);
-  </script>
+// ===================================
+// 3. 每3秒同步老師文字及圖片
+// ===================================
+
+async function syncData(){
+
+ try{
+
+  const result = await readGoogleDoc();
+
+  if(!result.ok) throw new Error(result.error);
+
+  const data = result.state;
+
+  if(data.updatedAt && data.updatedAt !== lastUpdate){
+
+   teacher.value = data.teacherText || "";
+
+   images.value = Array.isArray(data.imageUrls)
+    ? data.imageUrls.join("\n")
+    : "";
+
+   lastUpdate = data.updatedAt;
+
+   renderImages();
+
+   document.getElementById("teacherStatus").textContent =
+    "老師內容已同步：" +
+    new Date(data.updatedAt).toLocaleTimeString();
+
+  }
+
+ }catch(err){
+
+  document.getElementById("teacherStatus").textContent =
+   "同步狀態：" + err.message;
+
+ }
+
+}
+
+
+// ===================================
+// 4. 送出老師資料
+// ===================================
+
+async function sendData(){
+
+ const code = document.getElementById("verifyCode").value.trim();
+
+ if(code !== "98879"){
+  alert("驗證碼錯誤！");
+  return;
+ }
+
+ let text = teacher.value;
+
+ if(document.getElementById("templateCheck").checked){
+
+  text =
+  "請依據以下我提供的資訊，生成\n" +
+  "###\n" +
+  "人：\n" +
+  "事：\n" +
+  "時：\n" +
+  "地：\n" +
+  "物：\n" +
+  "###";
+
+  teacher.value = text;
+
+ }
+
+ const payload = {
+  verificationCode:code,
+  teacherText:text,
+  imageUrls:getUrls(),
+  updatedAt:new Date().toISOString()
+ };
+
+ const btn = document.getElementById("sendBtn");
+
+ btn.disabled = true;
+ btn.textContent = "送出中...";
+
+ try{
+
+  // 使用表單及隱藏 iframe 避免跨網域 JSON POST 預檢問題
+
+  let frame = document.getElementById("gasFrame");
+
+  if(!frame){
+   frame = document.createElement("iframe");
+   frame.id = "gasFrame";
+   frame.name = "gasFrame";
+   frame.style.display = "none";
+   document.body.appendChild(frame);
+  }
+
+  const form = document.createElement("form");
+  form.method = "POST";
+  form.action = GAS_URL;
+  form.target = "gasFrame";
+  form.style.display = "none";
+
+  const input = document.createElement("input");
+  input.name = "payload";
+  input.value = JSON.stringify(payload);
+
+  form.appendChild(input);
+  document.body.appendChild(form);
+
+  form.submit();
+
+  // 等待 Apps Script 處理
+  await new Promise(resolve=>setTimeout(resolve,2500));
+
+  form.remove();
+
+  lastUpdate = payload.updatedAt;
+
+  document.getElementById("teacherStatus").textContent =
+   "已送出資料，請稍候確認同步。";
+
+ }catch(err){
+
+  alert("送出失敗：" + err.message);
+
+ }finally{
+
+  btn.disabled = false;
+  btn.textContent = "送出";
+
+ }
+
+}
+
+document.getElementById("sendBtn")
+ .addEventListener("click",sendData);
+
+
+// ===================================
+// 5. 複製老師提示詞至學員區
+// ===================================
+
+document.getElementById("copyTeacher")
+.addEventListener("click",async()=>{
+
+ student.value = teacher.value;
+
+ try{
+  await navigator.clipboard.writeText(student.value);
+  document.getElementById("studentStatus").textContent =
+   "老師提示詞已複製至學員區及剪貼簿。";
+ }catch{
+  document.getElementById("studentStatus").textContent =
+   "老師提示詞已複製至學員區。";
+ }
+
+});
+
+
+// ===================================
+// 6. 複製學員提示詞
+// ===================================
+
+document.getElementById("copyStudent")
+.addEventListener("click",async()=>{
+
+ try{
+  await navigator.clipboard.writeText(student.value);
+  document.getElementById("studentStatus").textContent =
+   "學員提示詞已複製。";
+ }catch{
+  student.select();
+  document.execCommand("copy");
+ }
+
+});
+
+
+// ===================================
+// 7. 取得圖片網址
+// ===================================
+
+function getUrls(){
+
+ return [...new Set(
+  images.value.split(/\r?\n/)
+  .map(x=>x.trim())
+  .filter(x=>x)
+ )];
+
+}
+
+
+// ===================================
+// 8. 圖片預覽
+// ===================================
+
+function renderImages(){
+
+ const area = document.getElementById("preview");
+
+ area.innerHTML = "";
+
+ getUrls().forEach((url,index)=>{
+
+  const card = document.createElement("div");
+  card.className = "image-card";
+
+  const img = document.createElement("img");
+  img.src = url;
+  img.alt = "圖片" + (index+1);
+  img.onerror = ()=>img.alt = "圖片無法顯示";
+
+  const p = document.createElement("p");
+  p.textContent = url;
+
+  const btn = document.createElement("button");
+  btn.textContent = "下載圖片";
+
+  btn.onclick = async()=>{
+
+   try{
+
+    const response = await fetch(url,{mode:"cors"});
+
+    if(!response.ok) throw new Error();
+
+    const blob = await response.blob();
+
+    const objectURL = URL.createObjectURL(blob);
+
+    const a = document.createElement("a");
+    a.href = objectURL;
+    a.download = "圖片_" + (index+1);
+
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+
+    setTimeout(()=>URL.revokeObjectURL(objectURL),1500);
+
+   }catch{
+
+    window.open(url,"_blank","noopener");
+
+    alert("圖片網站可能限制下載，已改為新分頁開啟。");
+
+   }
+
+  };
+
+  card.append(img,p,btn);
+  area.appendChild(card);
+
+ });
+
+}
+
+images.addEventListener("input",renderImages);
+
+
+// ===================================
+// 9. 啟動同步
+// ===================================
+
+renderImages();
+syncData();
+
+setInterval(syncData,INTERVAL);
+
+</script>
 </body>
 </html>
